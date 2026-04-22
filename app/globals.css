@@ -1,0 +1,51 @@
+/* Tailwind v4 base import */
+@import "tailwindcss";
+
+/* Custom design tokens */
+@theme {
+  --color-navy: #0F2340;
+  --color-navy-mid: #1E3A5F;
+  --color-steel-blue: #2D7DD2;
+  --color-gold: #D4A843;
+  --color-gold-light: #F0C866;
+  --color-light-gray: #F0F4F8;
+  --color-text-dark: #1A1A2E;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #1A1A2E;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Gold shimmer on instrument decorations */
+@keyframes shimmer {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+.instrument-shimmer {
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes needle-swing {
+  0% { transform: rotate(-30deg); }
+  50% { transform: rotate(20deg); }
+  100% { transform: rotate(-30deg); }
+}
+
+.needle-animate {
+  transform-origin: bottom center;
+  animation: needle-swing 4s ease-in-out infinite;
+}

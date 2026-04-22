@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 80" fill="none" role="img" aria-label="Perfect Calibrations Inc. logo">
+  <!-- Precision crosshair icon — evokes calibration and accuracy -->
+
+  <!-- Outer precision ring -->
+  <circle cx="40" cy="40" r="30" stroke="#1E3A5F" stroke-width="2.5"/>
+
+  <!-- Inner accent ring -->
+  <circle cx="40" cy="40" r="15" stroke="#2D7DD2" stroke-width="1.5"/>
+
+  <!-- Horizontal crosshair: left segment (edge to gap) -->
+  <line x1="10" y1="40" x2="32" y2="40" stroke="#1E3A5F" stroke-width="2" stroke-linecap="round"/>
+  <!-- Horizontal crosshair: right segment (gap to edge) -->
+  <line x1="48" y1="40" x2="70" y2="40" stroke="#1E3A5F" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Vertical crosshair: top segment (edge to gap) -->
+  <line x1="40" y1="10" x2="40" y2="32" stroke="#1E3A5F" stroke-width="2" stroke-linecap="round"/>
+  <!-- Vertical crosshair: bottom segment (gap to edge) -->
+  <line x1="40" y1="48" x2="40" y2="70" stroke="#1E3A5F" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Diagonal tick marks at 45° positions on outer ring -->
+  <line x1="19.4" y1="19.4" x2="24.7" y2="24.7" stroke="#2D7DD2" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="60.6" y1="19.4" x2="55.3" y2="24.7" stroke="#2D7DD2" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="19.4" y1="60.6" x2="24.7" y2="55.3" stroke="#2D7DD2" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="60.6" y1="60.6" x2="55.3" y2="55.3" stroke="#2D7DD2" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Center dot: outer (navy) -->
+  <circle cx="40" cy="40" r="4.5" fill="#1E3A5F"/>
+  <!-- Center dot: inner accent (steel blue) -->
+  <circle cx="40" cy="40" r="2" fill="#2D7DD2"/>
+
+  <!-- Wordmark: "Perfect Calibrations" — primary text -->
+  <text
+    x="86"
+    y="34"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="22"
+    font-weight="700"
+    fill="#1E3A5F"
+    letter-spacing="0.4"
+  >Perfect Calibrations</text>
+
+  <!-- Thin separator rule between the two text lines -->
+  <line x1="86" y1="41" x2="330" y2="41" stroke="#2D7DD2" stroke-width="0.75" opacity="0.55"/>
+
+  <!-- Wordmark: "INC." — secondary text, spaced out -->
+  <text
+    x="89"
+    y="57"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="12.5"
+    font-weight="500"
+    fill="#2D7DD2"
+    letter-spacing="5"
+  >INC.</text>
+</svg>
