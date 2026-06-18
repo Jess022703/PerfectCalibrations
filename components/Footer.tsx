@@ -2,14 +2,7 @@
 // Rendered as a server component (no client-side interactivity needed).
 import Link from "next/link";
 import Image from "next/image";
-
-// Footer navigation links (mirrors the Navbar)
-const FOOTER_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
+import { NAV_LINKS, SITE } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -19,17 +12,18 @@ export default function Footer() {
 
           {/* ── Branding column ── */}
           <div>
-            {/* Logo inverted to white via CSS filter */}
+            {/* Full-color logo with a soft glow so it reads on the dark footer */}
             <Image
-              src="/logo.svg"
-              alt="Perfect Calibrations Inc."
+              src="/logo-optimized.webp"
+              alt={SITE.name}
               width={210}
-              height={53}
-              className="brightness-0 invert mb-4"
+              height={57}
+              className="logo-glow-soft mb-4 h-12 w-auto"
             />
             <p className="text-blue-200 text-sm leading-relaxed">
-              Precision instrument calibration and cGMP compliance services for
-              Puerto Rico&apos;s pharmaceutical and industrial manufacturing sectors.
+              {SITE.tagline}. NIST-traceable calibration, equipment qualification,
+              and process control support for pharmaceutical and industrial
+              manufacturing — based in {SITE.location}, serving clients worldwide.
             </p>
           </div>
 
@@ -39,7 +33,7 @@ export default function Footer() {
               Navigation
             </h3>
             <ul className="space-y-3">
-              {FOOTER_LINKS.map(({ label, href }) => (
+              {NAV_LINKS.map(({ label, href }) => (
                 <li key={href}>
                   <Link
                     href={href}
@@ -59,7 +53,7 @@ export default function Footer() {
             </h3>
             <ul className="space-y-4 text-sm text-blue-200">
 
-              {/* Phone */}
+              {/* Cell phone */}
               <li className="flex items-center gap-3">
                 <svg
                   className="w-4 h-4 text-[#2D7DD2] flex-shrink-0"
@@ -76,17 +70,65 @@ export default function Footer() {
                   />
                 </svg>
                 <a
-                  href="tel:+17874865328"
+                  href={SITE.phoneHref}
                   className="hover:text-white transition-colors"
                 >
-                  (787) 486-5328
+                  Cell: {SITE.phoneDisplay}
                 </a>
               </li>
 
-              {/* Location */}
+              {/* Office phone */}
               <li className="flex items-center gap-3">
                 <svg
                   className="w-4 h-4 text-[#2D7DD2] flex-shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M3 21V5a2 2 0 012-2h6a2 2 0 012 2v16M3 21h18M13 21h6V11a2 2 0 00-2-2h-4M7 7h2m-2 4h2m-2 4h2"
+                  />
+                </svg>
+                <a
+                  href={SITE.officeHref}
+                  className="hover:text-white transition-colors"
+                >
+                  Office: {SITE.officeDisplay}
+                </a>
+              </li>
+
+              {/* Email */}
+              <li className="flex items-center gap-3">
+                <svg
+                  className="w-4 h-4 text-[#2D7DD2] flex-shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
+                </svg>
+                <a
+                  href={SITE.emailHref}
+                  className="hover:text-white transition-colors"
+                >
+                  {SITE.email}
+                </a>
+              </li>
+
+              {/* Address */}
+              <li className="flex items-start gap-3">
+                <svg
+                  className="w-4 h-4 text-[#2D7DD2] flex-shrink-0 mt-0.5"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -105,7 +147,11 @@ export default function Footer() {
                     d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
                   />
                 </svg>
-                <span>Puerto Rico</span>
+                <span>
+                  {SITE.addressLine1}
+                  <br />
+                  {SITE.addressLine2}
+                </span>
               </li>
             </ul>
           </div>
@@ -113,7 +159,7 @@ export default function Footer() {
 
         {/* ── Copyright bar ── */}
         <div className="border-t border-white/10 mt-12 pt-6 text-center text-blue-300 text-sm">
-          © 2025 Perfect Calibrations Inc. All rights reserved.
+          © {new Date().getFullYear()} {SITE.name}. All rights reserved.
         </div>
       </div>
     </footer>

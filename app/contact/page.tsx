@@ -2,6 +2,7 @@
 import Hero from "@/components/Hero";
 import ContactForm from "@/components/ContactForm";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
+import { SITE } from "@/lib/site";
 
 export default function ContactPage() {
   return (
@@ -41,7 +42,7 @@ export default function ContactPage() {
 
                 <div className="space-y-8">
 
-                  {/* Phone */}
+                  {/* Phones */}
                   <div className="flex items-start gap-5">
                     <div className="w-12 h-12 rounded-lg bg-[#F0F4F8] flex items-center justify-center flex-shrink-0">
                       <svg
@@ -61,11 +62,50 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="text-sm font-semibold text-[#1E3A5F] mb-1">Phone</p>
+                      <p className="text-base">
+                        <a
+                          href={SITE.phoneHref}
+                          className="text-[#2D7DD2] font-medium hover:text-[#1E3A5F] transition-colors"
+                        >
+                          Cell: {SITE.phoneDisplay}
+                        </a>
+                      </p>
+                      <p className="text-base">
+                        <a
+                          href={SITE.officeHref}
+                          className="text-[#2D7DD2] font-medium hover:text-[#1E3A5F] transition-colors"
+                        >
+                          Office: {SITE.officeDisplay}
+                        </a>
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Email */}
+                  <div className="flex items-start gap-5">
+                    <div className="w-12 h-12 rounded-lg bg-[#F0F4F8] flex items-center justify-center flex-shrink-0">
+                      <svg
+                        className="w-5 h-5 text-[#2D7DD2]"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                        />
+                      </svg>
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-[#1E3A5F] mb-1">Email</p>
                       <a
-                        href="tel:+17874865328"
+                        href={SITE.emailHref}
                         className="text-base text-[#2D7DD2] font-medium hover:text-[#1E3A5F] transition-colors"
                       >
-                        (787) 486-5328
+                        {SITE.email}
                       </a>
                     </div>
                   </div>
@@ -95,8 +135,12 @@ export default function ContactPage() {
                       </svg>
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-[#1E3A5F] mb-1">Location</p>
-                      <p className="text-base text-gray-600">Puerto Rico</p>
+                      <p className="text-sm font-semibold text-[#1E3A5F] mb-1">Address</p>
+                      <p className="text-base text-gray-600">
+                        {SITE.addressLine1}
+                        <br />
+                        {SITE.addressLine2}
+                      </p>
                     </div>
                   </div>
 
@@ -121,7 +165,7 @@ export default function ContactPage() {
                     <div>
                       <p className="text-sm font-semibold text-[#1E3A5F] mb-1">Industries Served</p>
                       <p className="text-base text-gray-600">
-                        Pharmaceutical Manufacturing, Industrial Manufacturing
+                        {SITE.industries}
                       </p>
                     </div>
                   </div>
@@ -134,10 +178,10 @@ export default function ContactPage() {
                     respond to all inquiries within one business day. For urgent calibration or
                     compliance needs, call us directly at{" "}
                     <a
-                      href="tel:+17874865328"
+                      href={SITE.phoneHref}
                       className="text-[#2D7DD2] font-medium hover:underline"
                     >
-                      (787) 486-5328
+                      {SITE.phoneDisplay}
                     </a>
                     .
                   </p>

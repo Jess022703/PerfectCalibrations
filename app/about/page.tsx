@@ -1,7 +1,42 @@
-// About page — company story, mission, founder, and core values
+// About page — company story, career timeline, mission, founder, and core values
 import Hero from "@/components/Hero";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
+import Card3D from "@/components/Card3D";
 import Link from "next/link";
+import Image from "next/image";
+
+// ── Career timeline data (from the founder's professional history) ───────────
+
+const TIMELINE = [
+  {
+    year: "1992",
+    title: "SISCO (now Siemens)",
+    role: "Instrumentation Calibration Technician",
+    description:
+      "Six years installing and calibrating process control instruments, configuring new equipment, and supporting manufacturers across Puerto Rico.",
+  },
+  {
+    year: "1998",
+    title: "Thomas Engineering Caribe",
+    role: "Technical Service Representative",
+    description:
+      "Ten years leading coating system projects end to end — installations, start-ups, commissioning, IQ/OQ, and training in the US, UK, Ireland, Indonesia, Singapore, Mexico, and beyond.",
+  },
+  {
+    year: "2008",
+    title: "Perfect Calibrations Inc.",
+    role: "Founded in Vega Alta, Puerto Rico",
+    description:
+      "Launched as an independent calibration and process control company with NIST-traceable reference equipment and a specialty in coating machines and tablet presses.",
+  },
+  {
+    year: "Today",
+    title: "Serving 14 Countries",
+    role: "Calibration · Qualification · Process Control",
+    description:
+      "Supporting Pfizer, Merck, Mylan, AstraZeneca, Patheon, Genentech, and more — with 24/7 extended-shift availability and worldwide travel.",
+  },
+];
 
 // ── Core values data ──────────────────────────────────────────────────────────
 
@@ -68,7 +103,7 @@ export default function AboutPage() {
       <Hero
         variant="light"
         headline="About Perfect Calibrations Inc."
-        subheadline="A Puerto Rico-based calibration company built on technical expertise, regulatory knowledge, and an unwavering commitment to the industries we serve."
+        subheadline="Founded in 2008 in Vega Alta, Puerto Rico — built on three decades of instrumentation, calibration, and process control experience serving the pharmaceutical industry worldwide."
       />
 
       {/* ── Company Story ── */}
@@ -86,30 +121,39 @@ export default function AboutPage() {
               </h2>
               <div className="space-y-4 text-gray-600 text-base leading-relaxed">
                 <p>
-                  Perfect Calibrations Inc. was founded in Puerto Rico with a clear purpose: to provide
-                  the pharmaceutical and industrial manufacturing sectors with calibration services that
-                  are technically rigorous, fully documented, and built around the requirements of
-                  regulated environments.
+                  Perfect Calibrations Inc. was founded in July 2008 in Vega Alta, Puerto Rico, after
+                  more than fifteen years of hands-on instrumentation and process control work — first
+                  at SISCO (now Siemens) and then a decade at Thomas Engineering, leading coating
+                  system installations around the world.
                 </p>
                 <p>
-                  Puerto Rico is home to a significant concentration of pharmaceutical manufacturing
-                  operations — a sector where instrument accuracy is not a preference but a legal and
-                  safety requirement. From the outset, Perfect Calibrations Inc. positioned itself as
-                  a trusted partner to these facilities, offering services that go beyond simply
-                  adjusting equipment to providing comprehensive compliance support.
+                  We operate our own calibration equipment with traceability certification to NIST
+                  (National Institute of Standards and Technology), covering pressure gauges and
+                  transmitters, pressure switches, differential pressure, temperature, RTDs,
+                  thermocouples, frequency, mA, Vdc, Vac, Hz, humidity, RPM, weight, and gas.
                 </p>
                 <p>
-                  Over time, we expanded our capabilities to include full IQ/OQ/PQ qualification
-                  protocols, tablet coating machine services, and cGMP advisory work — becoming a
-                  single point of contact for clients who need calibration and qualification expertise
-                  they can rely on.
+                  Our specialty is coating machines and tablet presses: retrofit, troubleshooting,
+                  training, removal, installation, calibration, qualification, drawing evaluation,
+                  spare parts support, and spray control systems — for Accela-Cota, Compulab,
+                  Manesty, Korsch, and more. We have also designed spray systems, AHU, and dust
+                  collector controls at our customers&apos; request.
                 </p>
               </div>
             </AnimateOnScroll>
 
             {/* Visual accent block */}
             <AnimateOnScroll delay={0.15}>
-              <div className="bg-[#F0F4F8] rounded-2xl p-10 flex flex-col gap-8">
+              <Card3D intensity={6}>
+              <div className="bg-[#F0F4F8] rounded-2xl p-10 flex flex-col gap-8 card-depth">
+                {/* Brand mark */}
+                <Image
+                  src="/logo-optimized.webp"
+                  alt="Perfect Calibrations Inc. logo"
+                  width={420}
+                  height={115}
+                  className="w-full max-w-xs mx-auto h-auto"
+                />
                 {/* Stat: Industry focus */}
                 <div className="flex items-start gap-5">
                   <div className="w-12 h-12 rounded-lg bg-[#1E3A5F] flex items-center justify-center flex-shrink-0">
@@ -134,9 +178,9 @@ export default function AboutPage() {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="font-bold text-[#1E3A5F] mb-1">Based in Puerto Rico</h3>
+                    <h3 className="font-bold text-[#1E3A5F] mb-1">Based in Vega Alta, Puerto Rico</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">
-                      Local presence and availability for rapid on-site response across Puerto Rico's manufacturing corridor.
+                      Rapid on-site response across Puerto Rico&apos;s manufacturing corridor — and travel-ready for projects in 14 countries.
                     </p>
                   </div>
                 </div>
@@ -149,14 +193,64 @@ export default function AboutPage() {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="font-bold text-[#1E3A5F] mb-1">cGMP-Oriented Services</h3>
+                    <h3 className="font-bold text-[#1E3A5F] mb-1">NIST-Traceable Equipment</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">
-                      Every deliverable is designed to support compliance with current Good Manufacturing Practices.
+                      Our own calibration references carry traceability certification to the National Institute of Standards and Technology.
                     </p>
                   </div>
                 </div>
               </div>
+              </Card3D>
             </AnimateOnScroll>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Career Timeline ── */}
+      <section className="bg-[#0F2340] py-20 lg:py-28" aria-labelledby="timeline-heading">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AnimateOnScroll className="text-center mb-16">
+            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#D4A843" }}>
+              Our Journey
+            </p>
+            <h2 id="timeline-heading" className="text-3xl sm:text-4xl font-bold text-white">
+              Three Decades of Precision
+            </h2>
+          </AnimateOnScroll>
+
+          <div className="relative">
+            {/* Vertical center line */}
+            <div
+              aria-hidden="true"
+              className="absolute left-4 sm:left-1/2 top-0 bottom-0 w-px sm:-translate-x-1/2"
+              style={{ background: "linear-gradient(180deg, transparent, rgba(212,168,67,0.5) 10%, rgba(212,168,67,0.5) 90%, transparent)" }}
+            />
+
+            <div className="space-y-12">
+              {TIMELINE.map((item, i) => (
+                <AnimateOnScroll key={item.year} from={i % 2 === 0 ? "left" : "right"} delay={0.05}>
+                  <div className={`relative flex items-start gap-8 pl-12 sm:pl-0 ${i % 2 === 0 ? "sm:flex-row" : "sm:flex-row-reverse"}`}>
+                    {/* Year node */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute left-4 sm:left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full mt-2"
+                      style={{ background: "#D4A843", boxShadow: "0 0 0 4px rgba(212,168,67,0.2), 0 0 18px rgba(212,168,67,0.6)" }}
+                    />
+                    <div className={`sm:w-1/2 ${i % 2 === 0 ? "sm:pr-14 sm:text-right" : "sm:pl-14"}`}>
+                      <Card3D intensity={6}>
+                        <div className="glass-panel rounded-2xl p-6 text-left">
+                          <span className="text-2xl font-bold font-mono" style={{ color: "#D4A843" }}>{item.year}</span>
+                          <h3 className="text-white font-bold text-lg mt-1">{item.title}</h3>
+                          <p className="text-sm font-medium mb-2" style={{ color: "#2D7DD2" }}>{item.role}</p>
+                          <p className="text-blue-200 text-sm leading-relaxed">{item.description}</p>
+                        </div>
+                      </Card3D>
+                    </div>
+                    <div className="hidden sm:block sm:w-1/2" />
+                  </div>
+                </AnimateOnScroll>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -196,11 +290,12 @@ export default function AboutPage() {
                 <h3 className="text-xl font-bold text-[#1E3A5F] mb-1">Noel Jimenez</h3>
                 <p className="text-sm font-medium text-[#2D7DD2] mb-4">Founder &amp; CEO</p>
                 <p className="text-gray-600 text-sm leading-relaxed">
-                  Noel Jimenez founded Perfect Calibrations Inc. with the vision of bringing a
-                  higher standard of calibration services to Puerto Rico's pharmaceutical and
-                  manufacturing industries. With deep technical expertise and a thorough understanding
-                  of regulatory requirements, Noel leads the company with a commitment to quality,
-                  precision, and client success.
+                  Noel Jimenez founded Perfect Calibrations Inc. in 2008 after sixteen years in
+                  instrumentation and process control — six at SISCO (now Siemens) and ten as a
+                  Technical Service Representative for Thomas Engineering, leading coating system
+                  installations across four continents. Trained on Manesty and Korsch press machines
+                  and coating processes in Liverpool, UK and at Thomas Engineering, he gives support
+                  to customers on-site, by phone, and by email in English and Spanish.
                 </p>
               </div>
             </AnimateOnScroll>

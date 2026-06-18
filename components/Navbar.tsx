@@ -5,13 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-
-const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
+import { NAV_LINKS, SITE } from "@/lib/site";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -23,8 +17,6 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => { setMobileOpen(false); }, [pathname]);
 
   return (
     <header
@@ -43,12 +35,12 @@ export default function Navbar() {
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
         <div className="flex items-center justify-between h-16 lg:h-20">
 
-          {/* Logo */}
-          <Link href="/" aria-label="Perfect Calibrations Inc. — Home">
+          {/* Logo — full-color brand mark; gains a glow over the dark scrolled bar */}
+          <Link href="/" aria-label={`${SITE.name} — Home`}>
             <Image
-              src="/logo.svg" alt="Perfect Calibrations Inc."
-              width={210} height={53} priority
-              className={`transition-all duration-500 ${scrolled ? "brightness-0 invert" : ""}`}
+              src="/logo-optimized.webp" alt={SITE.name}
+              width={195} height={53} preload
+              className={`h-10 lg:h-12 w-auto transition-all duration-500 ${scrolled ? "logo-glow-soft" : ""}`}
             />
           </Link>
 
@@ -73,7 +65,7 @@ export default function Navbar() {
           </div>
 
           {/* Phone CTA */}
-          <motion.a href="tel:+17874865328" whileHover={{ scale: 1.03 }}
+          <motion.a href={SITE.phoneHref} whileHover={{ scale: 1.03 }}
             className="hidden md:flex items-center gap-2 text-sm font-semibold transition-colors px-4 py-2 rounded-lg"
             style={scrolled ? {
               color: "#D4A843",
@@ -86,7 +78,7 @@ export default function Navbar() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                 d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
             </svg>
-            (787) 486-5328
+            {SITE.phoneDisplay}
           </motion.a>
 
           {/* Mobile hamburger */}
@@ -95,6 +87,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen((p) => !p)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
             style={{ color: scrolled ? "white" : "#1E3A5F" }}
           >
             <motion.svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
@@ -116,6 +109,7 @@ export default function Navbar() {
             <motion.div
               initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: "easeInOut" }}
+              id="mobile-navigation"
               className="md:hidden overflow-hidden border-t"
               style={{ borderColor: scrolled ? "rgba(212,168,67,0.2)" : "rgba(0,0,0,0.06)" }}
             >
@@ -125,6 +119,7 @@ export default function Navbar() {
                     initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.05 }}>
                     <Link href={href}
+                      onClick={() => setMobileOpen(false)}
                       className="block px-3 py-2.5 rounded-md text-sm font-medium transition-colors"
                       style={{
                         color: pathname === href
@@ -137,10 +132,11 @@ export default function Navbar() {
                     </Link>
                   </motion.div>
                 ))}
-                <a href="tel:+17874865328"
+                <a href={SITE.phoneHref}
+                  onClick={() => setMobileOpen(false)}
                   className="px-3 py-2 text-sm font-semibold"
                   style={{ color: scrolled ? "#D4A843" : "#1E3A5F" }}>
-                  (787) 486-5328
+                  {SITE.phoneDisplay}
                 </a>
               </div>
             </motion.div>

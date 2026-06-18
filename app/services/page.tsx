@@ -3,6 +3,7 @@
 import Hero from "@/components/Hero";
 import ServiceCard from "@/components/ServiceCard";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
+import Card3D from "@/components/Card3D";
 import Link from "next/link";
 import { ReactNode } from "react";
 
@@ -59,33 +60,39 @@ interface Service {
 const SERVICES: Service[] = [
   {
     icon: <IconCalibration />,
-    title: "Instrument Calibration",
+    title: "Instrument Calibration (NIST Traceable)",
     description:
-      "We test, adjust, and certify a wide range of industrial instruments including temperature sensors, pressure gauges, flow meters, balances, and more. All calibrations are performed against NIST-traceable standards, and we provide full documentation and Certificates of Calibration that meet FDA and cGMP audit requirements. Our process ensures your measuring equipment provides accurate, reliable readings every time.",
-  },
-  {
-    icon: <IconQualification />,
-    title: "Equipment Qualification (IQ/OQ/PQ)",
-    description:
-      "Proper qualification of pharmaceutical equipment is a regulatory requirement, not a formality. We manage the full IQ/OQ/PQ lifecycle: Installation Qualification (IQ) confirms equipment is installed correctly per specifications; Operational Qualification (OQ) verifies it functions as intended under defined conditions; Performance Qualification (PQ) demonstrates consistent performance in your actual production environment. We generate complete qualification protocols and summary reports ready for regulatory review.",
+      "We operate our own calibration equipment with traceability certification to NIST — the National Institute of Standards and Technology. We test, adjust, and certify pressure gauges, pressure transmitters, pressure switches, differential pressure transmitters, temperature instruments, RTDs, thermocouples, frequency, mA, Vdc, Vac, Hz, humidity, RPM, weight, and gas instruments. Every calibration includes full documentation and Certificates of Calibration that meet FDA and cGMP audit requirements.",
   },
   {
     icon: <IconMachine />,
-    title: "Tablet Coating Machine Services",
+    title: "Coating Machine Specialty",
     description:
-      "Tablet coating machines are critical assets in solid dosage pharmaceutical manufacturing. Our team specializes in the installation, calibration, and qualification of tablet coating equipment. We verify spray system parameters, pan speed, inlet and outlet air temperatures, and coating uniformity — ensuring your equipment operates within validated specifications and your product meets quality standards batch after batch.",
+      "Our core specialty since 1998: retrofit, troubleshooting, training, removal, installation, calibration, qualification, drawing evaluation, spare parts support, mechanical work, control systems, and spray control systems for tablet coating machines. We have installed and supported Accela-Cota, Compulab, Continuous Coater, Spectrum, Flex 100, and Manesty coating units at facilities including Pfizer, Merck, Mylan, AstraZeneca, and Patheon — across the Americas, Europe, and Asia.",
+  },
+  {
+    icon: <IconInspection />,
+    title: "Tablet Press Support",
+    description:
+      "Calibration, troubleshooting, and operator training for tablet compression machines including Manesty, Korsch, and GPM presses, plus TTS2 press control systems. Our team trained at the Manesty facility in Liverpool, UK and at Thomas Engineering, and has supported presses at Pfizer Barceloneta and Guayama, Mylan, Blue Caribe, and pharmaceutical plants throughout Puerto Rico and abroad.",
+  },
+  {
+    icon: <IconQualification />,
+    title: "Equipment Qualification (FAT/SAT/IQ/OQ/PQ)",
+    description:
+      "We execute the complete qualification lifecycle for new and existing pharmaceutical equipment: Factory Acceptance Testing (FAT), Site Acceptance Testing (SAT), Commissioning, Installation Qualification (IQ), Operational Qualification (OQ), and Performance Qualification (PQ). During installations we coordinate electrical and mechanical work, cross-wiring connection and verification, start-up, training, and follow-up of every pending item — delivering protocols and summary reports ready for regulatory review.",
+  },
+  {
+    icon: <IconMachine />,
+    title: "Process Control & Automation",
+    description:
+      "Installation, troubleshooting, and repair of electronic, pneumatic, and computerized process control systems. We work with Air Handling Units (AHU), dust collectors, Wash-in-Place (WIP) systems, exhaust blowers, solution preparation tanks, and spray systems — and we have designed custom spray systems, AHU, and dust collector controls for coating machines at our customers' request. Full packaging machine installations, including wiring and new drawings, are also part of our track record.",
   },
   {
     icon: <IconCompliance />,
     title: "cGMP Compliance Support",
     description:
-      "Navigating Current Good Manufacturing Practice requirements can be complex. Perfect Calibrations Inc. provides compliance consulting and hands-on support to help your facility build and maintain a robust calibration program. We help you develop calibration schedules, out-of-tolerance procedures, and instrument master lists that satisfy internal quality audits and external regulatory inspections, including FDA 21 CFR Part 211.",
-  },
-  {
-    icon: <IconInspection />,
-    title: "Inspection & Repair of Monitoring Devices",
-    description:
-      "Monitoring devices that drift or fail can compromise product quality and regulatory compliance. We perform thorough inspections of temperature, humidity, pressure, and other monitoring instruments to identify wear, damage, or calibration drift early. Where possible, we perform on-site repairs and adjustments to return instruments to specification, minimizing downtime and the cost of replacement.",
+      "We help your facility build and maintain a robust, audit-ready calibration program: calibration procedures for new instruments, calibration schedules, out-of-tolerance procedures, and instrument master lists that satisfy internal quality audits and external regulatory inspections, including FDA 21 CFR Part 211. Support is available on-site or remotely, in English and Spanish, with 24/7 extended-shift availability.",
   },
 ];
 
@@ -119,16 +126,18 @@ export default function ServicesPage() {
             </p>
           </AnimateOnScroll>
 
-          {/* Vertically stacked detailed service cards */}
+          {/* Detailed service cards with 3D tilt */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {SERVICES.map((service, i) => (
-              <AnimateOnScroll key={service.title} delay={i * 0.08}>
-                <ServiceCard
-                  icon={service.icon}
-                  title={service.title}
-                  description={service.description}
-                  variant="detailed"
-                />
+              <AnimateOnScroll key={service.title} delay={i * 0.08} className="h-full">
+                <Card3D intensity={5} className="h-full">
+                  <ServiceCard
+                    icon={service.icon}
+                    title={service.title}
+                    description={service.description}
+                    variant="detailed"
+                  />
+                </Card3D>
               </AnimateOnScroll>
             ))}
           </div>

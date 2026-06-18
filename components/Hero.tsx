@@ -3,6 +3,8 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import Card3D from "@/components/Card3D";
 
 interface HeroProps {
   headline: string;
@@ -12,6 +14,7 @@ interface HeroProps {
   secondaryCtaText?: string;
   secondaryCtaHref?: string;
   variant?: "dark" | "light";
+  presentationVideoSrc?: string;
 }
 
 // Floating calibration particles — tick marks, crosshairs, small circles
@@ -124,6 +127,7 @@ const Caliper = () => (
 export default function Hero({
   headline, subheadline, ctaText, ctaHref,
   secondaryCtaText, secondaryCtaHref, variant = "dark",
+  presentationVideoSrc,
 }: HeroProps) {
   const containerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start start", "end start"] });
@@ -132,7 +136,8 @@ export default function Hero({
 
   if (variant === "light") {
     return (
-      <section className="relative overflow-hidden bg-[#F0F4F8] py-20 lg:py-28">
+      // containerRef must be attached here too — useScroll above targets it
+      <section ref={containerRef} className="relative overflow-hidden bg-[#F0F4F8] py-20 lg:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
             className="text-4xl sm:text-5xl font-bold text-[#0F2340] mb-5">{headline}</motion.h1>
@@ -150,11 +155,38 @@ export default function Hero({
     <section ref={containerRef} className="relative overflow-hidden bg-[#0F2340]"
       style={{ minHeight: "92vh", display: "flex", alignItems: "center" }}>
 
+      {presentationVideoSrc && (
+        <video
+          className="absolute inset-0 h-full w-full object-contain object-right opacity-90"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/logo-optimized.webp"
+          aria-hidden="true"
+        >
+          <source src={presentationVideoSrc} type="video/mp4" />
+        </video>
+      )}
+
+      {presentationVideoSrc && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: "linear-gradient(90deg, rgba(15,35,64,0.96) 0%, rgba(15,35,64,0.78) 48%, rgba(15,35,64,0.12) 100%)" }}
+        />
+      )}
+
       {/* Grid background with parallax */}
-      <motion.div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ y }}
+      <motion.div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
         style={{
-          backgroundImage: "linear-gradient(rgba(45,125,210,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(45,125,210,0.06) 1px, transparent 1px)",
-          backgroundSize: "48px 48px", y,
+          y,
+          backgroundImage:
+            "linear-gradient(rgba(45,125,210,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(45,125,210,0.06) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
         }}
       />
 
@@ -255,38 +287,55 @@ export default function Hero({
             )}
           </div>
 
-          {/* Right: instruments */}
+          {/* Right: 3D glass panel — glowing logo, gauge, and caliper with depth */}
           <motion.div
-            className="hidden lg:flex flex-col items-center gap-6"
+            className="hidden lg:block"
             initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Gauge with glow */}
-            <div className="relative w-72 h-72">
-              <div className="absolute inset-0 rounded-full blur-3xl opacity-20 animate-pulse"
-                style={{ background: "radial-gradient(circle, #D4A843 0%, transparent 70%)" }} />
-              <PressureGauge />
-            </div>
+            <Card3D intensity={7}>
+              <div
+                className="glass-panel rounded-3xl px-10 py-12 flex flex-col items-center gap-8"
+                style={{ transformStyle: "preserve-3d" }}
+              >
+                {/* Logo floats above the panel surface */}
+                <div className="float-3d w-full max-w-sm" style={{ transform: "translateZ(50px)" }}>
+                  <Image
+                    src="/logo-optimized.webp" alt="Perfect Calibrations Inc. logo"
+                    width={560} height={153} preload
+                    className="logo-glow w-full h-auto"
+                  />
+                </div>
 
-            {/* Caliper */}
-            <div className="w-full opacity-90">
-              <Caliper />
-            </div>
+                {/* Gauge with glow, raised on a middle layer */}
+                <div className="relative w-60 h-60" style={{ transform: "translateZ(30px)" }}>
+                  <div className="absolute inset-0 rounded-full blur-3xl opacity-20 animate-pulse"
+                    style={{ background: "radial-gradient(circle, #D4A843 0%, transparent 70%)" }} />
+                  <PressureGauge />
+                </div>
 
-            {/* Compliance tags */}
-            <motion.div className="flex flex-wrap gap-3 justify-center"
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}>
-              {["ISO 9001", "cGMP", "FDA Ready", "NIST Traceable"].map((tag, i) => (
-                <motion.span key={tag}
-                  initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 1 + i * 0.08 }}
-                  className="text-xs font-mono font-semibold px-3 py-1.5 rounded-full"
-                  style={{ border: "1px solid rgba(212,168,67,0.4)", color: "#D4A843", background: "rgba(212,168,67,0.07)" }}
-                >
-                  {tag}
-                </motion.span>
-              ))}
-            </motion.div>
+                {/* Caliper */}
+                <div className="w-full opacity-90" style={{ transform: "translateZ(20px)" }}>
+                  <Caliper />
+                </div>
+
+                {/* Compliance tags */}
+                <motion.div className="flex flex-wrap gap-3 justify-center"
+                  style={{ transform: "translateZ(35px)" }}
+                  initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}>
+                  {["cGMP", "FDA Ready", "NIST Traceable", "ISO 9001"].map((tag, i) => (
+                    <motion.span key={tag}
+                      initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 1 + i * 0.08 }}
+                      className="text-xs font-mono font-semibold px-3 py-1.5 rounded-full"
+                      style={{ border: "1px solid rgba(212,168,67,0.4)", color: "#D4A843", background: "rgba(212,168,67,0.07)" }}
+                    >
+                      {tag}
+                    </motion.span>
+                  ))}
+                </motion.div>
+              </div>
+            </Card3D>
           </motion.div>
         </div>
       </motion.div>

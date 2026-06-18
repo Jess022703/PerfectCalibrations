@@ -1,5 +1,4 @@
-"use client";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 interface ServiceCardProps {
   icon: ReactNode;
@@ -13,12 +12,9 @@ export default function ServiceCard({ icon, title, description, variant = "compa
 
   return (
     <article
-      className={`group relative bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden ${
+      className={`group relative h-full bg-white rounded-2xl border border-gray-100 card-depth transition-all duration-300 hover:-translate-y-1 flex flex-col overflow-hidden ${
         isDetailed ? "p-8" : "p-6"
       }`}
-      style={{ transform: "translateY(0)", transition: "transform 0.3s, box-shadow 0.3s" }}
-      onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)"; }}
-      onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "translateY(0)"; }}
     >
       {/* Gold top accent bar */}
       <div
@@ -28,7 +24,7 @@ export default function ServiceCard({ icon, title, description, variant = "compa
 
       {/* Icon */}
       <div
-        className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 flex-shrink-0"
+        className="w-12 h-12 rounded-lg flex items-center justify-center mb-5 flex-shrink-0"
         style={{ background: "linear-gradient(135deg, #0F2340, #1E3A5F)", color: "#D4A843" }}
       >
         {icon}

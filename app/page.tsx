@@ -4,8 +4,10 @@ import Hero from "@/components/Hero";
 import ServiceCard from "@/components/ServiceCard";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import CountUp from "@/components/CountUp";
+import Card3D from "@/components/Card3D";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { CLIENTS, COUNTRIES } from "@/lib/site";
 
 // ── Instrument SVG icons ────────────────────────────────────────────────────
 
@@ -127,7 +129,7 @@ const MultimeterSVG = () => (
     })}
     <motion.line x1="70" y1="125" x2="70" y2="112" stroke="#D4A843" strokeWidth="2" strokeLinecap="round"
       animate={{ rotate: [0, 72, 144, 216, 288, 360] }}
-      transition={{ duration: 8, repeat: Infinity, ease: "steps(5)" }}
+      transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
       style={{ transformOrigin: "70px 125px" }} />
     <circle cx="52" cy="168" r="6" fill="#0F2340" stroke="#D4A843" strokeWidth="1.5" />
     <circle cx="70" cy="168" r="6" fill="#0F2340" stroke="#2D7DD2" strokeWidth="1.5" />
@@ -141,17 +143,17 @@ const MultimeterSVG = () => (
 // ── Data ───────────────────────────────────────────────────────────────────
 
 const SERVICES = [
-  { icon: <IconCaliper />, title: "Instrument Calibration", description: "Precise testing, calibration, and certification of industrial instruments to manufacturer specifications and regulatory standards." },
-  { icon: <IconQualification />, title: "Equipment Qualification (IQ/OQ/PQ)", description: "Full qualification lifecycle — Installation, Operational, and Performance Qualification — for pharmaceutical equipment." },
-  { icon: <IconTablet />, title: "Tablet Coating Machine Services", description: "Specialized installation, calibration, and qualification of tablet coating machines for pharmaceutical manufacturing." },
-  { icon: <IconGauge />, title: "cGMP Compliance Support", description: "Expert guidance to ensure your facility's instruments and processes meet Current Good Manufacturing Practice requirements." },
+  { icon: <IconCaliper />, title: "Instrument Calibration", description: "NIST-traceable calibration of pressure gauges, transmitters, RTDs, thermocouples, mA/Vdc/Vac/Hz, humidity, RPM, weight, and gas instruments — with full certification." },
+  { icon: <IconTablet />, title: "Coating Machine Specialty", description: "Retrofit, installation, calibration, troubleshooting, training, and qualification of Accela-Cota, Compulab, and Manesty coating systems worldwide." },
+  { icon: <IconGauge />, title: "Tablet Press Support", description: "Calibration, troubleshooting, and training for Manesty, Korsch, and GPM tablet compression machines, including TTS2 press controls." },
+  { icon: <IconQualification />, title: "Qualification (FAT/SAT/IQ/OQ/PQ)", description: "Full qualification lifecycle for pharmaceutical equipment — Factory and Site Acceptance Testing, Commissioning, and IQ/OQ/PQ protocols." },
 ];
 
 const STATS = [
-  { value: "500+", label: "Instruments Calibrated" },
-  { value: "15+",  label: "Years Experience"       },
-  { value: "100%", label: "cGMP Compliant"          },
-  { value: "24h",  label: "Turnaround"              },
+  { value: "30+",  label: "Years of Experience"     },
+  { value: "500+", label: "Instruments Calibrated"  },
+  { value: "14+",  label: "Countries Served"        },
+  { value: "24/7", label: "Extended-Shift Support"  },
 ];
 
 const PILLARS = [
@@ -172,15 +174,18 @@ const PILLARS = [
       </svg>
     ),
     title: "Reliability",
-    description: "Puerto Rico's pharmaceutical industry counts on us for consistent, on-time calibration service. Our traceable methodologies give you confidence in every reading.",
+    description: "Since 2008, pharmaceutical manufacturers in Puerto Rico and across 14 countries count on our 24/7 extended-shift availability and on-time, traceable calibration service.",
   },
 ];
 
+// Calibration parameters covered by our NIST-traceable reference equipment
 const INSTRUMENT_TAGS = [
-  "Pressure Gauges", "Thermometers", "Calipers", "Torque Wrenches",
-  "pH Meters", "Flow Meters", "Humidity Sensors", "Oscilloscopes",
-  "Pipettes", "Hardness Testers", "Viscometers", "Force Gauges",
+  "Pressure Gauges", "Pressure Transmitters", "Pressure Switches",
+  "Differential Pressure", "Temperature / RTD", "Thermocouples",
+  "mA / Vdc / Vac", "Frequency (Hz)", "Humidity", "RPM", "Weight", "Gas",
 ];
+
+const PRESENTATION_VIDEO_SRC = "/logo-presentation.mp4";
 
 // ── Page ────────────────────────────────────────────────────────────────────
 
@@ -189,11 +194,12 @@ export default function HomePage() {
     <>
       <Hero
         headline="Precision You Can Trust. Compliance You Can Count On."
-        subheadline="Perfect Calibrations Inc. delivers cGMP-certified instrument calibration, equipment qualification, and compliance services to Puerto Rico's pharmaceutical and industrial manufacturing industries."
+        subheadline="Perfect Calibrations Inc. delivers NIST-traceable instrument calibration, equipment qualification, and process control support to pharmaceutical manufacturers — from our home in Vega Alta, Puerto Rico to facilities in 14 countries."
         ctaText="Explore Our Services"
         ctaHref="/services"
         secondaryCtaText="Contact Us"
         secondaryCtaHref="/contact"
+        presentationVideoSrc={PRESENTATION_VIDEO_SRC}
       />
 
       {/* Stats bar with count-up */}
@@ -214,6 +220,58 @@ export default function HomePage() {
         </div>
       </div>
 
+      {/* Brand presentation video */}
+      <section className="bg-white py-20 lg:py-24" aria-labelledby="presentation-heading">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-16 items-center">
+            <AnimateOnScroll>
+              <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#D4A843" }}>
+                Brand Presentation
+              </p>
+              <h2 id="presentation-heading" className="text-3xl sm:text-4xl font-bold text-[#0F2340] mb-5">
+                Precision in Motion
+              </h2>
+              <p className="text-gray-600 text-base leading-relaxed mb-6">
+                A compact visual introduction to Perfect Calibrations Inc. and the technical identity
+                behind our calibration, installation, and qualification work.
+              </p>
+              <div className="grid grid-cols-2 gap-4 text-sm">
+                {["NIST-traceable", "cGMP-ready", "Process control", "Worldwide support"].map((item) => (
+                  <div key={item} className="rounded-lg border border-gray-100 bg-[#F0F4F8] px-4 py-3 font-semibold text-[#1E3A5F]">
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </AnimateOnScroll>
+
+            <AnimateOnScroll from="right" delay={0.1}>
+              <Card3D intensity={5}>
+                <div className="relative rounded-lg border border-[#D4A843]/25 bg-[#071526] p-3 shadow-2xl shadow-[#0F2340]/20">
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 -z-10 rounded-lg blur-3xl"
+                    style={{ background: "radial-gradient(circle, rgba(45,125,210,0.20), transparent 65%)" }}
+                  />
+                  <video
+                    className="aspect-video w-full rounded-md bg-black object-cover"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    controls
+                    preload="metadata"
+                    poster="/logo-optimized.webp"
+                    aria-label="Perfect Calibrations animated logo presentation"
+                  >
+                    <source src={PRESENTATION_VIDEO_SRC} type="video/mp4" />
+                  </video>
+                </div>
+              </Card3D>
+            </AnimateOnScroll>
+          </div>
+        </div>
+      </section>
+
       {/* Services */}
       <section className="bg-[#F0F4F8] py-20 lg:py-28" aria-labelledby="services-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -232,8 +290,10 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {SERVICES.map((service, i) => (
-              <AnimateOnScroll key={service.title} delay={i * 0.1} from="bottom">
-                <ServiceCard icon={service.icon} title={service.title} description={service.description} variant="compact" />
+              <AnimateOnScroll key={service.title} delay={i * 0.1} from="bottom" className="h-full">
+                <Card3D intensity={8} className="h-full">
+                  <ServiceCard icon={service.icon} title={service.title} description={service.description} variant="compact" />
+                </Card3D>
               </AnimateOnScroll>
             ))}
           </div>
@@ -326,27 +386,76 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {PILLARS.map((pillar, i) => (
-              <AnimateOnScroll key={pillar.title} delay={i * 0.14} from="bottom">
-                <motion.div
-                  className="p-8 rounded-2xl border border-gray-100 text-center"
-                  style={{ background: "linear-gradient(145deg, #ffffff, #F0F4F8)" }}
-                  whileHover={{ y: -6, boxShadow: "0 20px 60px rgba(15,35,64,0.12)" }}
-                  transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                >
-                  <motion.div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5"
-                    style={{ background: "linear-gradient(135deg, #0F2340, #1E3A5F)", color: "#D4A843" }}
-                    whileHover={{ rotate: [0, -8, 8, 0] }}
-                    transition={{ duration: 0.5 }}
+              <AnimateOnScroll key={pillar.title} delay={i * 0.14} from="bottom" className="h-full">
+                <Card3D intensity={7} className="h-full">
+                  <div
+                    className="p-8 rounded-2xl border border-gray-100 text-center h-full card-depth"
+                    style={{ background: "linear-gradient(145deg, #ffffff, #F0F4F8)", transformStyle: "preserve-3d" }}
                   >
-                    {pillar.icon}
-                  </motion.div>
-                  <h3 className="text-xl font-bold text-[#0F2340] mb-3">{pillar.title}</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">{pillar.description}</p>
-                </motion.div>
+                    <motion.div
+                      className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5"
+                      style={{ background: "linear-gradient(135deg, #0F2340, #1E3A5F)", color: "#D4A843", transform: "translateZ(30px)" }}
+                      whileHover={{ rotate: [0, -8, 8, 0] }}
+                      transition={{ duration: 0.5 }}
+                    >
+                      {pillar.icon}
+                    </motion.div>
+                    <h3 className="text-xl font-bold text-[#0F2340] mb-3">{pillar.title}</h3>
+                    <p className="text-gray-500 text-sm leading-relaxed">{pillar.description}</p>
+                  </div>
+                </Card3D>
               </AnimateOnScroll>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Trusted worldwide — clients and countries from 30+ years of project history */}
+      <section className="bg-[#F0F4F8] py-20 lg:py-28" aria-labelledby="clients-heading">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AnimateOnScroll className="text-center mb-14">
+            <p className="text-sm font-semibold uppercase tracking-widest mb-3" style={{ color: "#D4A843" }}>
+              Trusted Worldwide
+            </p>
+            <h2 id="clients-heading" className="text-3xl sm:text-4xl font-bold text-[#0F2340] mb-4">
+              A Technical Network Built Over Three Decades
+            </h2>
+            <p className="text-gray-500 max-w-2xl mx-auto text-base leading-relaxed">
+              From Puerto Rico&apos;s pharmaceutical corridor to facilities across the Americas,
+              Europe, and Asia — the world&apos;s leading manufacturers rely on our expertise.
+            </p>
+          </AnimateOnScroll>
+
+          <AnimateOnScroll from="fade">
+            <div className="flex flex-wrap justify-center gap-3 mb-12">
+              {CLIENTS.map((client, i) => (
+                <motion.span key={client}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.03, duration: 0.4 }}
+                  whileHover={{ y: -3, boxShadow: "0 12px 28px rgba(15,35,64,0.14)" }}
+                  className="text-sm font-semibold px-5 py-2.5 rounded-xl bg-white text-[#0F2340] card-depth cursor-default"
+                >
+                  {client}
+                </motion.span>
+              ))}
+            </div>
+          </AnimateOnScroll>
+
+          <AnimateOnScroll from="fade" delay={0.15} className="text-center">
+            <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">
+              On-site service performed in
+            </p>
+            <p className="max-w-3xl mx-auto text-sm leading-loose text-gray-500">
+              {COUNTRIES.map((country, i) => (
+                <span key={country}>
+                  <span className="font-medium text-[#1E3A5F]">{country}</span>
+                  {i < COUNTRIES.length - 1 && <span style={{ color: "#D4A843" }}> · </span>}
+                </span>
+              ))}
+            </p>
+          </AnimateOnScroll>
         </div>
       </section>
 

@@ -12,11 +12,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Perfect Calibrations Inc. | cGMP Instrument Calibration | Puerto Rico",
+  title: "Perfect Calibrations Inc. | NIST-Traceable Calibration | Vega Alta, Puerto Rico",
   description:
-    "Perfect Calibrations Inc. provides precision instrument calibration, IQ/OQ/PQ equipment qualification, and cGMP compliance services for pharmaceutical and industrial manufacturing in Puerto Rico.",
+    "Perfect Calibrations Inc. provides NIST-traceable instrument calibration, FAT/SAT/IQ/OQ/PQ equipment qualification, coating machine and tablet press services, and cGMP compliance support for pharmaceutical manufacturing — based in Vega Alta, Puerto Rico, serving 14 countries.",
   keywords:
-    "instrument calibration, cGMP, IQ OQ PQ, pharmaceutical calibration, Puerto Rico, tablet coating machine, equipment qualification",
+    "instrument calibration, NIST traceable, cGMP, IQ OQ PQ, FAT SAT, pharmaceutical calibration, Puerto Rico, Vega Alta, tablet coating machine, Accela-Cota, tablet press, equipment qualification",
 };
 
 export default function RootLayout({

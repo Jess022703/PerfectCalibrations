@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ReactNode } from "react";
 
 type AnimateFrom = "bottom" | "left" | "right" | "scale" | "fade";
@@ -13,7 +13,7 @@ interface AnimateOnScrollProps {
   duration?: number;
 }
 
-const variants: Record<AnimateFrom, { hidden: object; visible: object }> = {
+const variants: Record<AnimateFrom, Variants> = {
   bottom: {
     hidden: { opacity: 0, y: 40 },
     visible: { opacity: 1, y: 0 },
