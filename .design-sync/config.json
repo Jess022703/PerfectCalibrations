@@ -1,0 +1,31 @@
+{
+  "projectId": "ea0cc837-b8ac-45b5-84b4-361102c2ff75",
+  "shape": "package",
+  "pkg": "perfect-calibrations",
+  "globalName": "PerfectCalibrations",
+  "entry": "./dist/index.js",
+  "srcDir": "components",
+  "tsconfig": "tsconfig.json",
+  "cssEntry": ".design-sync/.cache/tailwind-compiled.css",
+  "buildCmd": "node .design-sync/build-css.mjs",
+  "componentSrcMap": {
+    "Navbar": "components/Navbar.tsx",
+    "Hero": "components/Hero.tsx",
+    "ServiceCard": "components/ServiceCard.tsx",
+    "Footer": "components/Footer.tsx",
+    "ContactForm": "components/ContactForm.tsx",
+    "Card3D": "components/Card3D.tsx",
+    "CountUp": "components/CountUp.tsx",
+    "AnimateOnScroll": "components/AnimateOnScroll.tsx"
+  },
+  "dtsPropsFor": {
+    "Navbar": "  // No props — renders the site's fixed navigation bar and reads the current route internally via next/navigation.",
+    "Footer": "  // No props — renders the shared site footer (nav links, contact info, and current-year copyright).",
+    "ContactForm": "  // No props — self-contained contact form with internal state, validation, and a success state.",
+    "Hero": "  headline: string;\n  subheadline: string;\n  ctaText?: string;\n  ctaHref?: string;\n  secondaryCtaText?: string;\n  secondaryCtaHref?: string;\n  /** @default \"dark\" */\n  variant?: \"dark\" | \"light\";\n  /** Optional MP4 shown behind the dark-variant hero, right-aligned with a navy gradient scrim. */\n  presentationVideoSrc?: string;",
+    "ServiceCard": "  icon: React.ReactNode;\n  title: string;\n  description: string;\n  /** @default \"compact\" */\n  variant?: \"compact\" | \"detailed\";",
+    "Card3D": "  children: React.ReactNode;\n  className?: string;\n  /** Max tilt in degrees. @default 9 */\n  intensity?: number;\n  /** Show a moving light glare on hover. @default true */\n  glare?: boolean;",
+    "CountUp": "  /** e.g. \"500+\", \"15+\", \"100%\", \"24h\" */\n  value: string;\n  /** Seconds. @default 1.8 */\n  duration?: number;",
+    "AnimateOnScroll": "  children: React.ReactNode;\n  /** Seconds. @default 0 */\n  delay?: number;\n  className?: string;\n  /** @default \"bottom\" */\n  from?: \"bottom\" | \"left\" | \"right\" | \"scale\" | \"fade\";\n  /** Seconds. @default 0.65 */\n  duration?: number;"
+  }
+}

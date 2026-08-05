@@ -1,13 +1,23 @@
 /* Tailwind v4 base import */
 @import "tailwindcss";
 
-/* Custom design tokens */
+/* Custom design tokens — see docs/design-system.md for full documentation
+   and /style-guide for a live, visual reference. */
 @theme {
+  /* Brand — navy (primary/dark surfaces) */
   --color-navy: #0F2340;
   --color-navy-mid: #1E3A5F;
+  --color-navy-deep: #071526;
+
+  /* Brand — steel blue (secondary accent, links, icons on dark) */
   --color-steel-blue: #2D7DD2;
+  --color-steel-blue-dark: #1A5FA8;
+
+  /* Brand — gold (primary accent: CTAs, highlights, active states) */
   --color-gold: #D4A843;
   --color-gold-light: #F0C866;
+
+  /* Neutrals */
   --color-light-gray: #F0F4F8;
   --color-text-dark: #1A1A2E;
 }
@@ -84,6 +94,15 @@ body {
     0 1px 2px rgba(15, 35, 64, 0.06),
     0 8px 24px rgba(15, 35, 64, 0.08),
     0 24px 64px -24px rgba(15, 35, 64, 0.18);
+}
+
+/* Glow shadows for primary CTAs on dark backgrounds */
+.glow-blue {
+  box-shadow: 0 0 30px rgba(45, 125, 210, 0.35);
+}
+
+.glow-gold {
+  box-shadow: 0 0 40px rgba(212, 168, 67, 0.3);
 }
 
 @keyframes float-3d {

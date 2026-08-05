@@ -1,0 +1,85 @@
+{
+  "global": "PerfectCalibrations",
+  "pkg": "perfect-calibrations",
+  "pkgDir": "C:\\Users\\jesie\\OneDrive\\Documents\\programacion\\perfect-calibrations\\PerfectCalibrations",
+  "extraEntries": [],
+  "exported": [
+    "AnimateOnScroll",
+    "Card3D",
+    "ContactForm",
+    "CountUp",
+    "Footer",
+    "Hero",
+    "Navbar",
+    "ServiceCard"
+  ],
+  "storybookStatic": null,
+  "keyRecipe": 7,
+  "cfgSliceGlobal": "a139d95ad8ab0a8ba08b44a258c54602e36090304087f48fe923c61aa5a8ae08",
+  "components": [
+    {
+      "name": "AnimateOnScroll",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "f3bbcff1a0950c1a",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Card3D",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "c9673ad9e42a27b4",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "ContactForm",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "e157404d5d080e17",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "CountUp",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "fb9563b87d51cb5e",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Footer",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "c08bf718fa0279a7",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Hero",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "633878cf5e15835f",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Navbar",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "005ca0002a682bc1",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "ServiceCard",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "7b64ec701ad9ef94",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    }
+  ]
+}
