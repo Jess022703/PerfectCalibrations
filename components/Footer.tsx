@@ -160,6 +160,7 @@ export default function Footer() {
         {/* ── Copyright bar ── */}
         <div className="border-t border-white/10 mt-12 pt-6 text-center text-blue-300 text-sm">
           © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+          <span className="block mt-2">Website by <a href="https://apixelfromjess.com/" className="underline hover:text-white">Jesiel N. Jiménez</a></span>
         </div>
       </div>
     </footer>
