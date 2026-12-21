@@ -34,7 +34,7 @@ export function simulate(
   let pitch = -0.12;
   let hover: { x: number; y: number } | undefined;
   let inverse: DOMMatrix | undefined;
-  let drag: { x: number; start: number } | undefined;
+  let drag: { x: number; y: number; start: number } | undefined;
 
   function paint() {
     const value = (min + fraction * (max - min)).toFixed(digits);
@@ -146,9 +146,18 @@ export function simulate(
   canvas.addEventListener("pointerdown", event => {
     if (!event.isPrimary || event.button !== 0) return;
     canvas.setPointerCapture(event.pointerId);
-    drag = { x: event.clientX, start: fraction };
+    drag = { x: event.clientX, y: event.clientY, start: fraction };
     if (inverse) move(event);
   }, options);
+  // A fast horizontal swipe can start inertial scrolling in Chromium and
+  // consume the next tap. Keep vertical swipes and pinch zoom native.
+  canvas.addEventListener("touchmove", event => {
+    if (!drag || !event.cancelable || event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    if (Math.abs(touch.clientX - drag.x) > Math.abs(touch.clientY - drag.y)) {
+      event.preventDefault();
+    }
+  }, { ...options, passive: false });
   canvas.addEventListener("pointermove", move, options);
   canvas.addEventListener("lostpointercapture", () => { drag = undefined; }, options);
   canvas.addEventListener("pointerleave", () => { hover = undefined; schedule(); }, options);
