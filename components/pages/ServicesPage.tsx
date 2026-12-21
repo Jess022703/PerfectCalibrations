@@ -1,5 +1,4 @@
-// Services page: one entry per service, with an index in the header
-import Hero from "@/components/Hero";
+import InstrumentExplorer from "@/components/instruments/InstrumentExplorer";
 import { Arrow, QuoteBand } from "@/components/QuoteActions";
 import type { Content } from "@/content/en";
 import home from "@/app/page.module.css";
@@ -9,13 +8,21 @@ export default function ServicesPage({ t }: { t: Content }) {
   const s = t.services;
   return (
     <div className={home.home}>
-      <Hero title={s.title} lead={s.lead}>
-        <nav aria-label={s.index} className={styles.index}>
-          {s.list.map(({ id, title }) => (
-            <a key={id} href={`#${id}`}>{title} <Arrow /></a>
-          ))}
-        </nav>
-      </Hero>
+      <section className={home.hero} aria-labelledby="page-title">
+        <div className="site-width">
+          <InstrumentExplorer lang={t.lang}>
+            <h1 id="page-title">{s.title}</h1>
+            <p className={home.lead}>{s.lead}</p>
+          </InstrumentExplorer>
+        </div>
+        <div className={home.track}>
+          <nav aria-label={s.index} className={`site-width ${styles.index}`}>
+            {s.list.map(({ id, title }) => (
+              <a key={id} href={`#${id}`}>{title} <Arrow /></a>
+            ))}
+          </nav>
+        </div>
+      </section>
 
       <div className="site-width">
         {s.list.map(({ id, title, summary, facts }) => (

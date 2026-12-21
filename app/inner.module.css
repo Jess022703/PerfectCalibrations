@@ -27,7 +27,10 @@
 
 /* Services: index in the header, one full-width entry per service */
 .index {
-  border-top: 1px solid #89b8e164;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 4%;
+  padding-block: 0.65rem 1.5rem;
 }
 
 .index a {
@@ -48,6 +51,14 @@
   flex-shrink: 0;
   transform: rotate(90deg);
   color: var(--color-gold-light);
+}
+
+@media (max-width: 65rem) {
+  .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 42rem) {
+  .index { grid-template-columns: 1fr; }
 }
 
 .service {
