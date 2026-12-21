@@ -8,7 +8,9 @@ export interface QuoteRequest {
   message: string;
 }
 
-export type QuoteErrors = Partial<Record<keyof QuoteRequest, string>>;
+// Codes, not sentences: the form words them in the visitor's language
+export type QuoteError = "required" | "email" | "long";
+export type QuoteErrors = Partial<Record<keyof QuoteRequest, QuoteError>>;
 
 export const QUOTE_LIMITS: Record<keyof QuoteRequest, number> = {
   fullName: 120,
@@ -22,18 +24,18 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function validateQuote(quote: QuoteRequest): QuoteErrors {
   const errors: QuoteErrors = {};
-  if (!quote.fullName.trim()) errors.fullName = "Full name is required.";
-  if (!quote.company.trim()) errors.company = "Company name is required.";
+  if (!quote.fullName.trim()) errors.fullName = "required";
+  if (!quote.company.trim()) errors.company = "required";
   if (!quote.email.trim()) {
-    errors.email = "Email address is required.";
+    errors.email = "required";
   } else if (!EMAIL_PATTERN.test(quote.email.trim())) {
-    errors.email = "Please enter a valid email address.";
+    errors.email = "email";
   }
-  if (!quote.message.trim()) errors.message = "Please include a message.";
+  if (!quote.message.trim()) errors.message = "required";
 
   for (const field of Object.keys(QUOTE_LIMITS) as (keyof QuoteRequest)[]) {
     if (!errors[field] && quote[field].length > QUOTE_LIMITS[field]) {
-      errors[field] = `Please keep this under ${QUOTE_LIMITS[field]} characters.`;
+      errors[field] = "long";
     }
   }
   return errors;

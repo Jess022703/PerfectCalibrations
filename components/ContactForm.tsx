@@ -6,20 +6,22 @@
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/lib/site";
 import styles from "@/app/inner.module.css";
-import { validateQuote, type QuoteErrors, type QuoteRequest } from "@/lib/quote";
+import type { Content } from "@/content/en";
+import { QUOTE_LIMITS, validateQuote, type QuoteErrors, type QuoteRequest } from "@/lib/quote";
 
 // Reusable input field wrapper with label, input/textarea, and error message
 function Field({
   id,
   label,
-  required,
+  optional,
   wide,
   error,
   children,
 }: {
   id: string;
   label: string;
-  required?: boolean;
+  /** Note shown beside the label when the field can be left empty */
+  optional?: string;
   wide?: boolean;
   error?: string;
   children: React.ReactNode;
@@ -28,7 +30,7 @@ function Field({
     <div className={wide ? styles.wide : undefined}>
       <label htmlFor={id}>
         {label}
-        {!required && <span> (optional)</span>}
+        {optional && <span> {optional}</span>}
       </label>
       {children}
       {error && <p id={`${id}-error`} className={styles.error}>{error}</p>}
@@ -36,7 +38,7 @@ function Field({
   );
 }
 
-export default function ContactForm() {
+export default function ContactForm({ t }: { t: Content["form"] }) {
   const [form, setForm] = useState<QuoteRequest>({
     fullName: "",
     company: "",
@@ -64,6 +66,14 @@ export default function ContactForm() {
     if (errors[name as keyof QuoteRequest]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
+  };
+
+  const errorText = (field: keyof QuoteRequest) => {
+    const code = errors[field];
+    if (!code) return undefined;
+    if (code === "email") return t.errors.invalidEmail;
+    if (code === "long") return t.errors.tooLong.replace("{max}", String(QUOTE_LIMITS[field]));
+    return t.errors[field];
   };
 
   const showErrors = (next: QuoteErrors) => {
@@ -118,10 +128,10 @@ export default function ContactForm() {
           ref={successRef}
           tabIndex={-1}
         >
-          Request Received
+          {t.sentTitle}
         </h3>
         <p>
-          Thank you for reaching out. A member of our team will contact you shortly.
+          {t.sentBody}
         </p>
       </div>
     );
@@ -133,14 +143,14 @@ export default function ContactForm() {
       <input type="text" name="hp_check" tabIndex={-1} autoComplete="off" className="hidden" />
 
       {/* Full Name */}
-      <Field id="fullName" label="Full Name" required error={errors.fullName}>
+      <Field id="fullName" label={t.fullName} error={errorText("fullName")}>
         <input
           type="text"
           id="fullName"
           name="fullName"
           value={form.fullName}
           onChange={handleChange}
-          placeholder="John Smith"
+          placeholder={t.fullNameExample}
           className={styles.input}
           required
           aria-invalid={!!errors.fullName}
@@ -150,14 +160,14 @@ export default function ContactForm() {
       </Field>
 
       {/* Company */}
-      <Field id="company" label="Company" required error={errors.company}>
+      <Field id="company" label={t.company} error={errorText("company")}>
         <input
           type="text"
           id="company"
           name="company"
           value={form.company}
           onChange={handleChange}
-          placeholder="Your Company Name"
+          placeholder={t.companyExample}
           className={styles.input}
           required
           aria-invalid={!!errors.company}
@@ -167,14 +177,14 @@ export default function ContactForm() {
       </Field>
 
       {/* Email */}
-      <Field id="email" label="Email Address" required error={errors.email}>
+      <Field id="email" label={t.email} error={errorText("email")}>
         <input
           type="email"
           id="email"
           name="email"
           value={form.email}
           onChange={handleChange}
-          placeholder="you@company.com"
+          placeholder={t.emailExample}
           className={styles.input}
           required
           aria-invalid={!!errors.email}
@@ -184,7 +194,7 @@ export default function ContactForm() {
       </Field>
 
       {/* Phone — optional */}
-      <Field id="phone" label="Phone Number" error={errors.phone}>
+      <Field id="phone" label={t.phone} optional={t.optional} error={errorText("phone")}>
         <input
           type="tel"
           id="phone"
@@ -200,14 +210,14 @@ export default function ContactForm() {
       </Field>
 
       {/* Message */}
-      <Field id="message" label="What do you need?" required wide error={errors.message}>
+      <Field id="message" label={t.message} wide error={errorText("message")}>
         <textarea
           id="message"
           name="message"
           value={form.message}
           onChange={handleChange}
           rows={5}
-          placeholder="Instruments or machines, site location, preferred dates"
+          placeholder={t.messageExample}
           className={styles.input}
           required
           aria-invalid={!!errors.message}
@@ -218,11 +228,9 @@ export default function ContactForm() {
       {/* Delivery failure: keeps what was typed and offers a direct way to reach the team */}
       {failure && (
         <div role="alert" className={`${styles.wide} ${styles.failure}`}>
-          {failure === "rate_limited"
-            ? "We already received several requests. Please wait a few minutes, or contact us directly: "
-            : "Your request was not sent. Please try again, or contact us directly: "}
+          {failure === "rate_limited" ? t.rateLimited : t.unavailable}{" "}
           <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>
-          {" or "}
+          {` ${t.or} `}
           <a href={SITE.emailHref}>{SITE.email}</a>.
         </div>
       )}
@@ -233,7 +241,7 @@ export default function ContactForm() {
         disabled={status === "sending"}
         className={styles.submit}
       >
-        {status === "sending" ? "Sending…" : "Request a Quote"}
+        {status === "sending" ? t.sending : t.submit}
       </button>
     </form>
   );

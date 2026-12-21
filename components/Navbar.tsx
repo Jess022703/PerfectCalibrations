@@ -3,11 +3,31 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV_LINKS, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
+import { PAGES, ROUTES, type Lang } from "@/lib/i18n";
+import type { Content } from "@/content/en";
 
-export default function Navbar() {
+export default function Navbar({ lang, nav }: { lang: Lang; nav: Content["nav"] }) {
   const pathname = usePathname();
-  const links = NAV_LINKS.map(({ label, href }) => (
+  const other: Lang = lang === "en" ? "es" : "en";
+  const current = PAGES.find((page) => ROUTES[page][lang] === pathname) ?? "home";
+  const contact = ROUTES.contact[lang];
+  // Goes to the same page in the other language
+  const languageLink = (
+    <Link
+      href={ROUTES[current][other]}
+      lang={other}
+      hrefLang={other}
+      className="flex min-h-11 min-w-11 items-center gap-1.5 text-[0.9375rem] font-medium text-steel-blue-dark hover:underline underline-offset-8"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[1.125rem]" stroke="currentColor" fill="none" strokeWidth="1.6">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M2.5 12h19M12 2.5c3 3 4 6 4 9.5s-1 6.5-4 9.5c-3-3-4-6-4-9.5s1-6.5 4-9.5Z" />
+      </svg>
+      {other === "es" ? "Español" : "English"}
+    </Link>
+  );
+  const links = PAGES.map((page) => ({ label: nav[page], href: ROUTES[page][lang] })).map(({ label, href }) => (
     <Link
       key={href}
       href={href}
@@ -20,8 +40,8 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-white text-navy shadow-[0_1px_0_#0f23401a]">
-      <nav aria-label="Main navigation" className="site-width flex h-[4.5rem] items-center justify-between gap-2 lg:h-21">
-        <Link href="/" aria-label={`${SITE.name} — Home`} className="flex min-h-11 min-w-0 items-center">
+      <nav aria-label={nav.main} className="site-width flex h-[4.5rem] items-center justify-between gap-2 lg:h-21">
+        <Link href={ROUTES.home[lang]} aria-label={`${SITE.name} — ${nav.home}`} className="flex min-h-11 min-w-0 items-center">
           <Image
             src="/logo-optimized.webp"
             alt={SITE.name}
@@ -32,9 +52,9 @@ export default function Navbar() {
           />
         </Link>
 
-        <div className="hidden items-center gap-6 md:flex lg:gap-10">{links}</div>
-        <Link href="/contact" className="ml-auto inline-flex min-h-11 shrink-0 items-center justify-center gap-3 rounded-lg bg-navy px-3 text-[0.8125rem] font-semibold text-white hover:bg-steel-blue-dark sm:px-5 sm:text-sm md:ml-0 lg:min-h-12">
-          Request a Quote
+        <div className="hidden items-center gap-6 lg:flex xl:gap-10">{links}{languageLink}</div>
+        <Link href={contact} className="ml-auto inline-flex min-h-11 shrink-0 items-center justify-center gap-3 rounded-lg bg-navy px-3 text-[0.8125rem] font-semibold text-white hover:bg-steel-blue-dark sm:px-5 sm:text-sm lg:ml-0 lg:min-h-12">
+          {nav.quote}
           <svg aria-hidden="true" viewBox="0 0 20 20" className="hidden size-4 sm:block" stroke="currentColor" fill="none" strokeWidth="1.8">
             <path d="M3 10h14m-6-6 6 6-6 6" />
           </svg>
@@ -42,7 +62,7 @@ export default function Navbar() {
 
         <details
           key={pathname}
-          className="group md:hidden"
+          className="group lg:hidden"
           onClick={(event) => {
             if (event.target instanceof Element && event.target.closest("a")) {
               event.currentTarget.open = false;
@@ -58,7 +78,7 @@ export default function Navbar() {
             if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
           }}
         >
-          <summary className="flex size-11 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden" aria-label="Menu">
+          <summary className="flex size-11 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden" aria-label={nav.menu}>
             <svg aria-hidden="true" className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path className="group-open:hidden" d="M2 5h20M2 12h20M2 19h20" />
               <path className="hidden group-open:block" d="M4 4l16 16M4 20 20 4" />
@@ -66,6 +86,7 @@ export default function Navbar() {
           </summary>
           <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-slate-200 bg-white px-5 py-3 shadow-xl">
             {links}
+            {languageLink}
             <a href={SITE.phoneHref} className="flex min-h-11 items-center font-semibold text-steel-blue-dark">
               {SITE.phoneDisplay}
             </a>

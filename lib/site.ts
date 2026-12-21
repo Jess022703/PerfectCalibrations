@@ -14,23 +14,9 @@ export const SITE = {
   industries: "Pharmaceutical Manufacturing, Industrial Manufacturing",
 };
 
-export const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
-
 // Pharmaceutical clients and partners drawn from the company's project history
 export const CLIENTS = [
   "Pfizer", "Merck", "Mylan", "AstraZeneca", "Patheon", "Abbott",
   "Bristol-Myers Squibb", "GSK", "Lilly", "Genentech", "Wyeth", "IVAX",
   "Schering", "Apotex", "Watson", "Thomas Engineering",
-];
-
-// Countries and territories where the team has performed installations and calibrations
-export const COUNTRIES = [
-  "Puerto Rico", "USA", "Canada", "Mexico", "Costa Rica", "Paraguay",
-  "Venezuela", "Colombia", "United Kingdom", "Ireland", "Indonesia",
-  "Singapore", "Virgin Islands", "China",
 ];
