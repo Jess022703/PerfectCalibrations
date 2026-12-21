@@ -1,8 +1,15 @@
 // Contact page — contact form alongside company contact details
+import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import ContactForm from "@/components/ContactForm";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import { SITE } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Contact & Quotes | Perfect Calibrations Inc.",
+  description:
+    "Request a quote for instrument calibration or equipment qualification. Call (787) 486-3112 or send us a message from Vega Alta, Puerto Rico.",
+};
 
 export default function ContactPage() {
   return (

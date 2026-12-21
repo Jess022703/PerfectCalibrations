@@ -1,11 +1,18 @@
 // Services page — detailed breakdown of all calibration and qualification services
 // offered by Perfect Calibrations Inc.
+import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import ServiceCard from "@/components/ServiceCard";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import Card3D from "@/components/Card3D";
 import Link from "next/link";
 import { ReactNode } from "react";
+
+export const metadata: Metadata = {
+  title: "Calibration & Equipment Qualification Services | Perfect Calibrations Inc.",
+  description:
+    "NIST-traceable instrument calibration, coating machine and tablet press support, and FAT/SAT/IQ/OQ/PQ equipment qualification for pharmaceutical manufacturers.",
+};
 
 // ── SVG icons for each service ────────────────────────────────────────────────
 

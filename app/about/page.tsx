@@ -1,9 +1,16 @@
 // About page — company story, career timeline, mission, founder, and core values
+import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import Card3D from "@/components/Card3D";
 import Link from "next/link";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: "About Us | Perfect Calibrations Inc.",
+  description:
+    "Meet Perfect Calibrations Inc., the Vega Alta, Puerto Rico company founded by Noel Jimenez that calibrates and qualifies equipment for pharmaceutical manufacturers.",
+};
 
 // ── Career timeline data (from the founder's professional history) ───────────
 
