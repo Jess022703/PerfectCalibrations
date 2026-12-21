@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, MotionConfig, type Variants } from "framer-motion";
 import { ReactNode } from "react";
 
 type AnimateFrom = "bottom" | "left" | "right" | "scale" | "fade";
@@ -45,7 +45,9 @@ export default function AnimateOnScroll({
 }: AnimateOnScrollProps) {
   const v = variants[from];
   return (
-    <motion.div
+    // reducedMotion="user": no movement for visitors who ask their device for less motion
+    <MotionConfig reducedMotion="user">
+      <motion.div
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-60px" }}
@@ -55,5 +57,6 @@ export default function AnimateOnScroll({
     >
       {children}
     </motion.div>
+    </MotionConfig>
   );
 }

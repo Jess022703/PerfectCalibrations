@@ -22,42 +22,13 @@
   --color-text-dark: #1A1A2E;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+
 
 body {
   color: #1A1A2E;
   background-color: #ffffff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* Gold shimmer on instrument decorations */
-@keyframes shimmer {
-  0% { opacity: 0.6; }
-  50% { opacity: 1; }
-  100% { opacity: 0.6; }
-}
-
-.instrument-shimmer {
-  animation: shimmer 3s ease-in-out infinite;
-}
-
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes needle-swing {
-  0% { transform: rotate(-30deg); }
-  50% { transform: rotate(20deg); }
-  100% { transform: rotate(-30deg); }
-}
-
-.needle-animate {
-  transform-origin: bottom center;
-  animation: needle-swing 4s ease-in-out infinite;
 }
 
 /* ── 3D / depth utilities ──────────────────────────────────────────────── */
@@ -69,12 +40,6 @@ body {
     drop-shadow(0 0 6px rgba(255, 255, 255, 0.45))
     drop-shadow(0 0 22px rgba(45, 125, 210, 0.45))
     drop-shadow(0 6px 30px rgba(212, 168, 67, 0.30));
-}
-
-.logo-glow-soft {
-  filter:
-    drop-shadow(0 0 4px rgba(255, 255, 255, 0.35))
-    drop-shadow(0 0 14px rgba(45, 125, 210, 0.30));
 }
 
 /* Frosted glass panel used for 3D cards on dark sections */
@@ -105,12 +70,23 @@ body {
   box-shadow: 0 0 40px rgba(212, 168, 67, 0.3);
 }
 
-@keyframes float-3d {
-  0%, 100% { transform: translateY(0) rotateX(0deg); }
-  50%      { transform: translateY(-12px) rotateX(2deg); }
+html {
+  scroll-padding-top: 6rem;
 }
 
-.float-3d {
-  animation: float-3d 6s ease-in-out infinite;
-  transform-style: preserve-3d;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px white;
+}
+
+.site-width {
+  width: min(100% - 2.5rem, 90%, 82rem);
+  margin-inline: auto;
 }

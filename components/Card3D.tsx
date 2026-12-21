@@ -36,6 +36,7 @@ export default function Card3D({ children, className, intensity = 9, glare = tru
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     mx.set((e.clientX - rect.left) / rect.width);
     my.set((e.clientY - rect.top) / rect.height);
   };
