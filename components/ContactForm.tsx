@@ -1,22 +1,11 @@
 // ContactForm — client-side contact form with validation.
 // Fields: Full Name, Company, Email, Phone, Message.
-// Shows a success state after a valid submission.
-// In production, wire the handleSubmit function to a backend API or email service.
+// Sends to /api/quote and shows the success state only once the request is saved.
 "use client";
 
-import { useState } from "react";
-
-// Shape of the form data object
-interface FormData {
-  fullName: string;
-  company: string;
-  email: string;
-  phone: string;
-  message: string;
-}
-
-// Shape of the validation errors object — all fields are optional
-type FormErrors = Partial<Record<keyof FormData, string>>;
+import { useEffect, useRef, useState } from "react";
+import { SITE } from "@/lib/site";
+import { validateQuote, type QuoteErrors, type QuoteRequest } from "@/lib/quote";
 
 // Reusable input field wrapper with label, input/textarea, and error message
 function Field({
@@ -39,7 +28,7 @@ function Field({
         {required && <span className="text-red-500 ml-0.5">*</span>}
       </label>
       {children}
-      {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
+      {error && <p id={`${id}-error`} className="text-red-600 text-xs mt-1">{error}</p>}
     </div>
   );
 }
@@ -51,30 +40,23 @@ const inputClass = (hasError: boolean) =>
   }`;
 
 export default function ContactForm() {
-  const [form, setForm] = useState<FormData>({
+  const [form, setForm] = useState<QuoteRequest>({
     fullName: "",
     company: "",
     email: "",
     phone: "",
     message: "",
   });
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState<QuoteErrors>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [failure, setFailure] = useState<"unavailable" | "rate_limited" | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const successRef = useRef<HTMLHeadingElement>(null);
 
-  // Validate all fields; returns true if there are no errors
-  const validate = (): boolean => {
-    const next: FormErrors = {};
-    if (!form.fullName.trim()) next.fullName = "Full name is required.";
-    if (!form.company.trim()) next.company = "Company name is required.";
-    if (!form.email.trim()) {
-      next.email = "Email address is required.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      next.email = "Please enter a valid email address.";
-    }
-    if (!form.message.trim()) next.message = "Please include a message.";
-    setErrors(next);
-    return Object.keys(next).length === 0;
-  };
+  // The form disappears on success, so move focus to the confirmation
+  useEffect(() => {
+    if (status === "sent") successRef.current?.focus();
+  }, [status]);
 
   // Update a single form field and clear its error
   const handleChange = (
@@ -82,21 +64,53 @@ export default function ContactForm() {
   ) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
-    if (errors[name as keyof FormErrors]) {
+    if (errors[name as keyof QuoteRequest]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const showErrors = (next: QuoteErrors) => {
+    setErrors(next);
+    const first = Object.keys(next)[0];
+    if (first) formRef.current?.querySelector<HTMLElement>(`#${first}`)?.focus();
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (validate()) {
-      // TODO: Send form data to backend/email service (e.g. Resend, SendGrid, Formspree)
-      setSubmitted(true);
+    if (status === "sending") return;
+    setFailure(null);
+    const next = validateQuote(form);
+    showErrors(next);
+    if (Object.keys(next).length > 0) return;
+
+    const trap = new FormData(e.currentTarget).get("hp_check");
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, trap }),
+      });
+      const result = (await response.json()) as {
+        ok?: boolean;
+        error?: string;
+        errors?: QuoteErrors;
+      };
+      if (response.ok && result.ok) {
+        setStatus("sent");
+        return;
+      }
+      setStatus("idle");
+      if (result.errors) showErrors(result.errors);
+      else setFailure(result.error === "rate_limited" ? "rate_limited" : "unavailable");
+    } catch {
+      setStatus("idle");
+      setFailure("unavailable");
     }
   };
 
-  // Success state shown after valid submission
-  if (submitted) {
+  // Success state shown once the server confirms the request was saved
+  if (status === "sent") {
     return (
       <div className="text-center py-16 px-8">
         <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-5">
@@ -110,7 +124,13 @@ export default function ContactForm() {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 className="text-2xl font-bold text-[#1E3A5F] mb-2">Request Received</h3>
+        <h3
+          ref={successRef}
+          tabIndex={-1}
+          className="text-2xl font-bold text-[#1E3A5F] mb-2 focus:outline-none"
+        >
+          Request Received
+        </h3>
         <p className="text-gray-600">
           Thank you for reaching out. A member of our team will contact you shortly.
         </p>
@@ -119,7 +139,9 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5">
+    <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-5">
+      {/* Spam trap: display:none keeps people and browser autofill out of it */}
+      <input type="text" name="hp_check" tabIndex={-1} autoComplete="off" className="hidden" />
 
       {/* Full Name */}
       <Field id="fullName" label="Full Name" required error={errors.fullName}>
@@ -131,6 +153,9 @@ export default function ContactForm() {
           onChange={handleChange}
           placeholder="John Smith"
           className={inputClass(!!errors.fullName)}
+          required
+          aria-invalid={!!errors.fullName}
+          aria-describedby={errors.fullName ? "fullName-error" : undefined}
           autoComplete="name"
         />
       </Field>
@@ -145,6 +170,9 @@ export default function ContactForm() {
           onChange={handleChange}
           placeholder="Your Company Name"
           className={inputClass(!!errors.company)}
+          required
+          aria-invalid={!!errors.company}
+          aria-describedby={errors.company ? "company-error" : undefined}
           autoComplete="organization"
         />
       </Field>
@@ -159,12 +187,15 @@ export default function ContactForm() {
           onChange={handleChange}
           placeholder="you@company.com"
           className={inputClass(!!errors.email)}
+          required
+          aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? "email-error" : undefined}
           autoComplete="email"
         />
       </Field>
 
       {/* Phone — optional */}
-      <Field id="phone" label="Phone Number">
+      <Field id="phone" label="Phone Number" error={errors.phone}>
         <input
           type="tel"
           id="phone"
@@ -172,7 +203,9 @@ export default function ContactForm() {
           value={form.phone}
           onChange={handleChange}
           placeholder="(787) 000-0000"
-          className={inputClass(false)}
+          className={inputClass(!!errors.phone)}
+          aria-invalid={!!errors.phone}
+          aria-describedby={errors.phone ? "phone-error" : undefined}
           autoComplete="tel"
         />
       </Field>
@@ -187,15 +220,31 @@ export default function ContactForm() {
           rows={5}
           placeholder="Describe your calibration needs or ask us about our services…"
           className={`${inputClass(!!errors.message)} resize-none`}
+          required
+          aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? "message-error" : undefined}
         />
       </Field>
+
+      {/* Delivery failure: keeps what was typed and offers a direct way to reach the team */}
+      {failure && (
+        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+          {failure === "rate_limited"
+            ? "We already received several requests. Please wait a few minutes, or contact us directly: "
+            : "Your request was not sent. Please try again, or contact us directly: "}
+          <a href={SITE.phoneHref} className="font-semibold underline">{SITE.phoneDisplay}</a>
+          {" or "}
+          <a href={SITE.emailHref} className="font-semibold underline">{SITE.email}</a>.
+        </div>
+      )}
 
       {/* Submit */}
       <button
         type="submit"
-        className="w-full bg-[#1E3A5F] text-white py-4 rounded-lg font-semibold text-base hover:bg-[#2D7DD2] transition-colors duration-200"
+        disabled={status === "sending"}
+        className="disabled:opacity-70 disabled:cursor-wait w-full bg-[#1E3A5F] text-white py-4 rounded-lg font-semibold text-base hover:bg-[#2D7DD2] transition-colors duration-200"
       >
-        Request a Quote
+        {status === "sending" ? "Sending…" : "Request a Quote"}
       </button>
     </form>
   );
