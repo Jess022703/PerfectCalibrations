@@ -1,0 +1,110 @@
+.instrument {
+  position: relative;
+  width: min(105%, 41.25rem);
+  aspect-ratio: 660 / 650;
+  justify-self: center;
+  container-type: inline-size;
+  isolation: isolate;
+  user-select: none;
+}
+
+.instrument[data-ready="false"] {
+  background: url("/pressure-gauge.svg") center / contain no-repeat;
+}
+
+.instrument[data-ready="false"] > * {
+  visibility: hidden;
+}
+
+.model, .drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.drawing {
+  color: #a3d9ff80;
+}
+
+.model {
+  filter: drop-shadow(12px 18px 12px #020d2080);
+}
+
+.dial {
+  position: absolute;
+  top: 7%;
+  left: 13%;
+  width: 69%;
+  height: 73%;
+  border-radius: 50%;
+  touch-action: pinch-zoom;
+  cursor: grab;
+}
+
+.dial:active {
+  cursor: grabbing;
+}
+
+.dial:focus-visible {
+  outline: 3px solid var(--color-gold-light);
+  outline-offset: 5cqw;
+}
+
+.toggle:focus-visible {
+  outline: 3px solid var(--color-gold-light);
+  outline-offset: 4px;
+}
+
+.toggle, .hint {
+  position: absolute;
+  bottom: 5%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(0.8125rem, 2.35cqw, 0.9375rem);
+  font-weight: 500;
+}
+
+.toggle {
+  left: 11%;
+  cursor: pointer;
+}
+
+.toggle svg, .toggle:hover {
+  color: var(--color-gold-light);
+}
+
+.hint {
+  right: 11%;
+  color: #d5e8fc;
+  pointer-events: none;
+}
+
+@container (width < 31rem) {
+  .toggle, .hint {
+    bottom: 1%;
+    gap: 0.25rem;
+  }
+
+  .toggle { left: 2%; }
+  .hint { right: 2%; }
+  .toggle svg, .hint svg { width: 18px; }
+}
+
+@container (width < 21rem) {
+  .toggle, .hint {
+    bottom: 0;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 45rem) {
+  .instrument {
+    margin: 0.875rem auto;
+    width: min(100%, 25rem);
+  }
+}

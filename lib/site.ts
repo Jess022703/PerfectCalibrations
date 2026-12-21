@@ -1,5 +1,6 @@
 export const SITE = {
   name: "Perfect Calibrations Inc.",
+  logo: "/logo-optimized.webp",
   tagline: "Instrumentation Control Installation & Calibrations",
   phoneDisplay: "(787) 486-3112",
   phoneHref: "tel:+17874863112",

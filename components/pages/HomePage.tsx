@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PressureGauge from "@/components/gauge/PressureGauge";
 import { Arrow, QuoteActions, QuoteBand } from "@/components/QuoteActions";
 import { CLIENTS, SITE } from "@/lib/site";
 import { ROUTES } from "@/lib/i18n";
@@ -30,7 +31,7 @@ function Introduction({ t }: { t: Content }) {
           <p className={styles.lead}>{t.home.lead}</p>
           <QuoteActions t={t} />
         </div>
-        <div aria-hidden="true" className={styles.gauge} />
+        <PressureGauge lang={t.lang} />
       </div>
       <div className={styles.track}>
         <ul className={`site-width ${styles.stats}`}>

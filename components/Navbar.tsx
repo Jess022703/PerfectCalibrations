@@ -3,12 +3,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { SITE } from "@/lib/site";
 import { PAGES, ROUTES, type Lang } from "@/lib/i18n";
 import type { Content } from "@/content/en";
 
 export default function Navbar({ lang, nav }: { lang: Lang; nav: Content["nav"] }) {
   const pathname = usePathname();
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    function closeOutside(event: PointerEvent) {
+      if (menu.current?.open && event.target instanceof Node && !menu.current.contains(event.target)) {
+        menu.current.open = false;
+      }
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, []);
   const other: Lang = lang === "en" ? "es" : "en";
   const current = PAGES.find((page) => ROUTES[page][lang] === pathname) ?? "home";
   const contact = ROUTES.contact[lang];
@@ -43,18 +54,20 @@ export default function Navbar({ lang, nav }: { lang: Lang; nav: Content["nav"] 
       <nav aria-label={nav.main} className="site-width flex h-[4.5rem] items-center justify-between gap-2 lg:h-21">
         <Link href={ROUTES.home[lang]} aria-label={`${SITE.name} — ${nav.home}`} className="flex min-h-11 min-w-0 items-center">
           <Image
-            src="/logo-optimized.webp"
+            src={SITE.logo}
             alt={SITE.name}
-            width={195}
-            height={53}
+            width={1100}
+            height={300}
             preload
-            className="h-auto w-[clamp(7rem,36vw,10rem)] lg:w-48"
+            unoptimized
+            className="h-auto w-[min(46vw,11rem)] lg:w-48"
           />
         </Link>
 
         <div className="hidden items-center gap-6 lg:flex xl:gap-10">{links}{languageLink}</div>
         <Link href={contact} className="ml-auto inline-flex min-h-11 shrink-0 items-center justify-center gap-3 rounded-lg bg-navy px-3 text-[0.8125rem] font-semibold text-white hover:bg-steel-blue-dark sm:px-5 sm:text-sm lg:ml-0 lg:min-h-12">
-          {nav.quote}
+          <span className="max-[410px]:hidden">{nav.quote}</span>
+          <span className="min-[410px]:hidden">{lang === "es" ? "Cotizar" : "Get a quote"}</span>
           <svg aria-hidden="true" viewBox="0 0 20 20" className="hidden size-4 sm:block" stroke="currentColor" fill="none" strokeWidth="1.8">
             <path d="M3 10h14m-6-6 6 6-6 6" />
           </svg>
@@ -62,6 +75,7 @@ export default function Navbar({ lang, nav }: { lang: Lang; nav: Content["nav"] 
 
         <details
           key={pathname}
+          ref={menu}
           className="group lg:hidden"
           onClick={(event) => {
             if (event.target instanceof Element && event.target.closest("a")) {
@@ -75,7 +89,10 @@ export default function Navbar({ lang, nav }: { lang: Lang; nav: Content["nav"] 
             }
           }}
           onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+            // WebKit can blur the summary with no focus target before a link receives its tap.
+            if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+              event.currentTarget.open = false;
+            }
           }}
         >
           <summary className="flex size-11 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden" aria-label={nav.menu}>

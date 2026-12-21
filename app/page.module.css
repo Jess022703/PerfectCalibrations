@@ -48,9 +48,9 @@
 
 .copy h1 {
   max-width: 10em;
-  font-size: clamp(2.3rem, 5.18vw, 4.75rem);
-  line-height: 1.055;
-  letter-spacing: -0.052em;
+  font-size: clamp(2.25rem, 5.05vw, 4.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
   font-weight: 700;
   margin-block: 1.35rem;
 }
@@ -97,12 +97,6 @@
 .phone:hover, .link:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
-}
-
-.gauge {
-  align-self: stretch;
-  background: url("/pressure-gauge.svg") center / contain no-repeat;
-  margin-inline: -5% -6%;
 }
 
 .track, .cta {
@@ -376,10 +370,6 @@
     padding-block: 3rem;
   }
 
-  .gauge {
-    margin-inline: -6% -10%;
-  }
-
   .actions {
     font-size: 0.875rem;
   }
@@ -444,7 +434,7 @@
   }
 
   .copy h1 {
-    font-size: clamp(2rem, 10.6vw, 3.75rem);
+    font-size: clamp(2rem, 10.15vw, 3.75rem);
     margin-block: 1rem;
   }
 
@@ -461,12 +451,6 @@
 
   .phone {
     gap: 0.375rem;
-  }
-
-  .gauge {
-    margin: 1rem auto 0;
-    width: min(100%, 24rem);
-    aspect-ratio: 660 / 650;
   }
 
   .stats {
