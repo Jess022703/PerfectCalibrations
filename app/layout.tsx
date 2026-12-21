@@ -12,6 +12,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  // Makes the link-preview image (app/opengraph-image.png) an absolute URL
+  metadataBase: new URL("https://perfectcalibrations.com"),
+  openGraph: { type: "website", siteName: "Perfect Calibrations Inc." },
+  twitter: { card: "summary_large_image" },
   title: "Perfect Calibrations Inc. | NIST-Traceable Calibration | Vega Alta, Puerto Rico",
   description:
     "Perfect Calibrations Inc. provides NIST-traceable instrument calibration, FAT/SAT/IQ/OQ/PQ equipment qualification, coating machine and tablet press services, and cGMP compliance support for pharmaceutical manufacturing — based in Vega Alta, Puerto Rico, serving 14 countries.",
