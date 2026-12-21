@@ -5,6 +5,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/lib/site";
+import styles from "@/app/inner.module.css";
 import { validateQuote, type QuoteErrors, type QuoteRequest } from "@/lib/quote";
 
 // Reusable input field wrapper with label, input/textarea, and error message
@@ -12,32 +13,28 @@ function Field({
   id,
   label,
   required,
+  wide,
   error,
   children,
 }: {
   id: string;
   label: string;
   required?: boolean;
+  wide?: boolean;
   error?: string;
   children: React.ReactNode;
 }) {
   return (
-    <div>
-      <label htmlFor={id} className="block text-sm font-medium text-[#1A1A2E] mb-1.5">
+    <div className={wide ? styles.wide : undefined}>
+      <label htmlFor={id}>
         {label}
-        {required && <span className="text-red-500 ml-0.5">*</span>}
+        {!required && <span> (optional)</span>}
       </label>
       {children}
-      {error && <p id={`${id}-error`} className="text-red-600 text-xs mt-1">{error}</p>}
+      {error && <p id={`${id}-error`} className={styles.error}>{error}</p>}
     </div>
   );
 }
-
-// Shared className for text inputs — swaps border color when there is an error
-const inputClass = (hasError: boolean) =>
-  `w-full px-4 py-3 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-[#2D7DD2] transition-colors ${
-    hasError ? "border-red-400 bg-red-50" : "border-gray-200 bg-white"
-  }`;
 
 export default function ContactForm() {
   const [form, setForm] = useState<QuoteRequest>({
@@ -112,26 +109,18 @@ export default function ContactForm() {
   // Success state shown once the server confirms the request was saved
   if (status === "sent") {
     return (
-      <div className="text-center py-16 px-8">
-        <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-5">
-          <svg
-            className="w-8 h-8 text-green-600"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
+      <div className={styles.sent}>
+        <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <path d="m7.5 12.5 3 3 6-6.5" />
+        </svg>
         <h3
           ref={successRef}
           tabIndex={-1}
-          className="text-2xl font-bold text-[#1E3A5F] mb-2 focus:outline-none"
         >
           Request Received
         </h3>
-        <p className="text-gray-600">
+        <p>
           Thank you for reaching out. A member of our team will contact you shortly.
         </p>
       </div>
@@ -139,7 +128,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-5">
+    <form ref={formRef} onSubmit={handleSubmit} noValidate className={styles.form}>
       {/* Spam trap: display:none keeps people and browser autofill out of it */}
       <input type="text" name="hp_check" tabIndex={-1} autoComplete="off" className="hidden" />
 
@@ -152,7 +141,7 @@ export default function ContactForm() {
           value={form.fullName}
           onChange={handleChange}
           placeholder="John Smith"
-          className={inputClass(!!errors.fullName)}
+          className={styles.input}
           required
           aria-invalid={!!errors.fullName}
           aria-describedby={errors.fullName ? "fullName-error" : undefined}
@@ -169,7 +158,7 @@ export default function ContactForm() {
           value={form.company}
           onChange={handleChange}
           placeholder="Your Company Name"
-          className={inputClass(!!errors.company)}
+          className={styles.input}
           required
           aria-invalid={!!errors.company}
           aria-describedby={errors.company ? "company-error" : undefined}
@@ -186,7 +175,7 @@ export default function ContactForm() {
           value={form.email}
           onChange={handleChange}
           placeholder="you@company.com"
-          className={inputClass(!!errors.email)}
+          className={styles.input}
           required
           aria-invalid={!!errors.email}
           aria-describedby={errors.email ? "email-error" : undefined}
@@ -203,7 +192,7 @@ export default function ContactForm() {
           value={form.phone}
           onChange={handleChange}
           placeholder="(787) 000-0000"
-          className={inputClass(!!errors.phone)}
+          className={styles.input}
           aria-invalid={!!errors.phone}
           aria-describedby={errors.phone ? "phone-error" : undefined}
           autoComplete="tel"
@@ -211,15 +200,15 @@ export default function ContactForm() {
       </Field>
 
       {/* Message */}
-      <Field id="message" label="Message" required error={errors.message}>
+      <Field id="message" label="What do you need?" required wide error={errors.message}>
         <textarea
           id="message"
           name="message"
           value={form.message}
           onChange={handleChange}
           rows={5}
-          placeholder="Describe your calibration needs or ask us about our services…"
-          className={`${inputClass(!!errors.message)} resize-none`}
+          placeholder="Instruments or machines, site location, preferred dates"
+          className={styles.input}
           required
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? "message-error" : undefined}
@@ -228,13 +217,13 @@ export default function ContactForm() {
 
       {/* Delivery failure: keeps what was typed and offers a direct way to reach the team */}
       {failure && (
-        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+        <div role="alert" className={`${styles.wide} ${styles.failure}`}>
           {failure === "rate_limited"
             ? "We already received several requests. Please wait a few minutes, or contact us directly: "
             : "Your request was not sent. Please try again, or contact us directly: "}
-          <a href={SITE.phoneHref} className="font-semibold underline">{SITE.phoneDisplay}</a>
+          <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>
           {" or "}
-          <a href={SITE.emailHref} className="font-semibold underline">{SITE.email}</a>.
+          <a href={SITE.emailHref}>{SITE.email}</a>.
         </div>
       )}
 
@@ -242,7 +231,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="disabled:opacity-70 disabled:cursor-wait w-full bg-[#1E3A5F] text-white py-4 rounded-lg font-semibold text-base hover:bg-[#2D7DD2] transition-colors duration-200"
+        className={styles.submit}
       >
         {status === "sending" ? "Sending…" : "Request a Quote"}
       </button>

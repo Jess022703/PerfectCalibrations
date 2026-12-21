@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Arrow, QuoteActions, QuoteBand } from "@/components/QuoteActions";
 import { CLIENTS, COUNTRIES, SITE } from "@/lib/site";
 import styles from "./page.module.css";
 
@@ -53,28 +54,6 @@ const services = [
     description: "Installation, troubleshooting and repair of electronic, pneumatic and computerized controls for production equipment.",
   },
 ];
-
-function Arrow() {
-  return (
-    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <path d="M2 10h15m-6-6 6 6-6 6" />
-    </svg>
-  );
-}
-
-function QuoteActions() {
-  return (
-    <div className={styles.actions}>
-      <Link href="/contact" className={styles.quote}>Request a Quote <Arrow /></Link>
-      <a href={SITE.phoneHref} className={styles.phone}>
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-          <path strokeLinejoin="round" d="M3 5a2 2 0 0 1 2-2h3l2 6-3 2a14 14 0 0 0 6 6l2-3 6 2v3a2 2 0 0 1-2 2C10 21 3 14 3 5Z" />
-        </svg>
-        {SITE.phoneDisplay}
-      </a>
-    </div>
-  );
-}
 
 function Introduction() {
   return (
@@ -190,15 +169,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={styles.cta} aria-labelledby="quote-heading">
-        <div className={`site-width ${styles.headingRow}`}>
-          <div>
-            <h2 id="quote-heading">What does your plant need?</h2>
-            <p>Tell us which instruments or machines you need serviced, your site location and your preferred dates.</p>
-          </div>
-          <QuoteActions />
-        </div>
-      </section>
+      <QuoteBand title="What does your plant need?">
+        Tell us which instruments or machines you need serviced, your site location and your preferred dates.
+      </QuoteBand>
     </div>
   );
 }

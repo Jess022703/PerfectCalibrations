@@ -1,18 +1,22 @@
-type HeroProps = {
-  variant: "light";
-  headline: string;
-  subheadline: string;
-};
+import home from "@/app/page.module.css";
+import styles from "@/app/inner.module.css";
 
-export default function Hero({ headline, subheadline }: HeroProps) {
+// Compact page header: same blueprint surface and ruler as the home page
+export default function Hero({ title, lead, children }: {
+  title: string;
+  lead: string;
+  children?: React.ReactNode;
+}) {
   return (
-    <section className="bg-light-gray py-20 lg:py-28" aria-labelledby="page-title">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 id="page-title" className="text-4xl sm:text-5xl font-bold text-navy mb-5">
-          {headline}
-        </h1>
-        <p className="text-lg text-gray-600 max-w-2xl mx-auto">{subheadline}</p>
+    <section className={home.hero} aria-labelledby="page-title">
+      <div className={`site-width ${styles.header} ${children ? styles.withAside : ""}`}>
+        <div>
+          <h1 id="page-title">{title}</h1>
+          <p className={home.lead}>{lead}</p>
+        </div>
+        {children}
       </div>
+      <div className={`${home.track} ${styles.ruler}`} aria-hidden="true" />
     </section>
   );
 }
