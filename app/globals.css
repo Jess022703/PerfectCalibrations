@@ -22,8 +22,6 @@
   --color-text-dark: #1A1A2E;
 }
 
-
-
 body {
   color: #1A1A2E;
   background-color: #ffffff;
@@ -80,7 +78,7 @@ html {
   }
 }
 
-:focus-visible {
+:where(header, footer, main) :is(a, summary):focus-visible {
   outline: 3px solid var(--color-navy);
   outline-offset: 3px;
   box-shadow: 0 0 0 4px white;

@@ -101,7 +101,7 @@
 
 .gauge {
   align-self: stretch;
-  background: url("/pressure-gauge.svg") center bottom / contain no-repeat;
+  background: url("/pressure-gauge.svg") center / contain no-repeat;
   margin-inline: -5% -6%;
 }
 
@@ -311,6 +311,19 @@
   gap: 0.5rem 1.25rem;
 }
 
+.countries li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.countries li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background: var(--color-steel-blue);
+}
+
 .cta .headingRow {
   padding-block: clamp(3rem, 5vw, 5rem);
 }
@@ -364,7 +377,6 @@
   }
 
   .gauge {
-    background-position: center;
     margin-inline: -6% -10%;
   }
 
@@ -454,7 +466,7 @@
   .gauge {
     margin: 1rem auto 0;
     width: min(100%, 24rem);
-    aspect-ratio: 660 / 600;
+    aspect-ratio: 660 / 650;
   }
 
   .stats {

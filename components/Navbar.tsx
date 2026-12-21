@@ -12,7 +12,7 @@ export default function Navbar() {
       key={href}
       href={href}
       aria-current={pathname === href ? "page" : undefined}
-      className="flex min-h-11 min-w-11 items-center text-[0.9375rem] font-medium hover:text-steel-blue-dark aria-current:font-semibold aria-current:underline decoration-gold decoration-2 underline-offset-8"
+      className="flex min-h-11 min-w-11 items-center text-[0.9375rem] font-medium hover:text-steel-blue-dark aria-[current=page]:font-semibold aria-[current=page]:underline decoration-gold decoration-2 underline-offset-8"
     >
       {label}
     </Link>
@@ -21,7 +21,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-white text-navy shadow-[0_1px_0_#0f23401a]">
       <nav aria-label="Main navigation" className="site-width flex h-[4.5rem] items-center justify-between gap-2 lg:h-21">
-        <Link href="/" aria-label={`${SITE.name} — Home`} className="flex min-h-11 items-center">
+        <Link href="/" aria-label={`${SITE.name} — Home`} className="flex min-h-11 min-w-0 items-center">
           <Image
             src="/logo-optimized.webp"
             alt={SITE.name}
@@ -33,7 +33,7 @@ export default function Navbar() {
         </Link>
 
         <div className="hidden items-center gap-6 md:flex lg:gap-10">{links}</div>
-        <Link href="/contact" className="ml-auto inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-navy px-3 text-[0.8125rem] font-semibold text-white hover:bg-steel-blue-dark sm:px-5 sm:text-sm md:ml-0 lg:min-h-12">
+        <Link href="/contact" className="ml-auto inline-flex min-h-11 shrink-0 items-center justify-center gap-3 rounded-lg bg-navy px-3 text-[0.8125rem] font-semibold text-white hover:bg-steel-blue-dark sm:px-5 sm:text-sm md:ml-0 lg:min-h-12">
           Request a Quote
           <svg aria-hidden="true" viewBox="0 0 20 20" className="hidden size-4 sm:block" stroke="currentColor" fill="none" strokeWidth="1.8">
             <path d="M3 10h14m-6-6 6 6-6 6" />
@@ -43,6 +43,11 @@ export default function Navbar() {
         <details
           key={pathname}
           className="group md:hidden"
+          onClick={(event) => {
+            if (event.target instanceof Element && event.target.closest("a")) {
+              event.currentTarget.open = false;
+            }
+          }}
           onKeyDown={(event) => {
             if (event.key === "Escape") {
               event.currentTarget.open = false;
@@ -59,14 +64,7 @@ export default function Navbar() {
               <path className="hidden group-open:block" d="M4 4l16 16M4 20 20 4" />
             </svg>
           </summary>
-          <div
-            className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-slate-200 bg-white px-5 py-3 shadow-xl"
-            onClick={(event) => {
-              if (event.target instanceof Element && event.target.closest("a")) {
-                event.currentTarget.closest("details")!.open = false;
-              }
-            }}
-          >
+          <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-slate-200 bg-white px-5 py-3 shadow-xl">
             {links}
             <a href={SITE.phoneHref} className="flex min-h-11 items-center font-semibold text-steel-blue-dark">
               {SITE.phoneDisplay}
