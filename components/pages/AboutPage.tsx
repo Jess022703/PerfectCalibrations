@@ -37,7 +37,7 @@ export default function AboutPage({ t }: { t: Content }) {
       <section aria-labelledby="founder-heading" className={home.scope}>
         <div className={`site-width ${home.split}`}>
           <div>
-            <h2 id="founder-heading">Noel Jimenez</h2>
+            <h2 id="founder-heading">Noel Jiménez</h2>
             <p className={styles.founder}>{a.founderRole}</p>
           </div>
           <div>

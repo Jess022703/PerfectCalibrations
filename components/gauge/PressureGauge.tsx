@@ -8,7 +8,7 @@ import styles from "./gauge.module.css";
 
 const labels = {
   en: { pressure: "Simulated pressure in bar", pause: "Pause demo", play: "Play demo", drag: "Drag the needle" },
-  es: { pressure: "Presión simulada en bar", pause: "Pausar demo", play: "Ver demo", drag: "Mueve la aguja" },
+  es: { pressure: "Presión simulada en bar", pause: "Pausar demo", play: "Ver demo", drag: "Mueva la aguja" },
 };
 
 // Move between test points, then hold each reading still long enough to read it.

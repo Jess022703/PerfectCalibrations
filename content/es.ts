@@ -23,7 +23,7 @@ export const es: Content = {
     about: {
       title: "Nosotros | Perfect Calibrations Inc.",
       description:
-        "Conozca a Perfect Calibrations Inc., la compañía de Vega Alta, Puerto Rico, fundada por Noel Jimenez, que calibra y califica equipos para manufactureras farmacéuticas.",
+        "Conozca a Perfect Calibrations Inc., la compañía de Vega Alta, Puerto Rico, fundada por Noel Jiménez, que calibra y califica equipos para manufactureras farmacéuticas.",
     },
     contact: {
       title: "Contacto y cotizaciones | Perfect Calibrations Inc.",
@@ -104,11 +104,12 @@ export const es: Content = {
         id: "calibracion-de-instrumentos",
         title: "Calibración de instrumentos",
         summary:
-          "Probamos, ajustamos y certificamos instrumentos de proceso con nuestro propio equipo de referencia, que cuenta con certificación de trazabilidad a NIST, el Instituto Nacional de Estándares y Tecnología de Estados Unidos.",
+          "Probamos, ajustamos y certificamos instrumentos de proceso con nuestros propios patrones de referencia, que tienen certificados de calibración trazables a NIST, el Instituto Nacional de Estándares y Tecnología de Estados Unidos.",
         facts: [
           ["Presión", "Manómetros, transmisores, interruptores y transmisores de presión diferencial"],
           ["Temperatura", "Instrumentos de temperatura, RTD y termopares"],
-          ["Eléctricos", "Frecuencia (Hz), corriente (mA) y voltaje (Vdc, Vac)"],
+          ["Eléctricos", "Multímetros digitales, corriente (mA), voltaje (Vdc, Vac), resistencia y frecuencia (Hz)"],
+          ["Dimensiones", "Micrómetros"],
           ["Otros", "Instrumentos de humedad, RPM, peso y gas"],
           ["Usted recibe", "Un certificado de calibración y la documentación completa de cada instrumento, listos para auditorías de la FDA y de cGMP"],
         ],
@@ -176,11 +177,11 @@ export const es: Content = {
   },
   about: {
     title: "Hechos en Puerto Rico, con experiencia en plantas de todo el mundo",
-    lead: "Perfect Calibrations se fundó en Vega Alta en 2008, sobre una carrera en instrumentación y control de procesos que comenzó en 1992.",
+    lead: "Perfect Calibrations Inc. se fundó en Vega Alta en 2008, sobre una carrera en instrumentación y control de procesos que comenzó en 1992.",
     storyTitle: "Una compañía de calibración independiente",
     story: [
-      "Noel Jimenez fundó la compañía en julio de 2008, después de más de quince años de trabajo práctico, primero en SISCO (hoy Siemens) y luego durante una década en Thomas Engineering, donde dirigió instalaciones de sistemas de recubrimiento en varios países.",
-      "Trabajamos con nuestro propio equipo de calibración, con certificación de trazabilidad a NIST, y nos especializamos en máquinas de recubrimiento y prensas de tabletas: instalación, modernización, solución de problemas, calibración, calificación y adiestramiento.",
+      "Noel Jiménez fundó la compañía en julio de 2008, después de más de quince años de trabajo práctico, primero en SISCO (hoy Siemens) y luego durante una década en Thomas Engineering, donde dirigió instalaciones de sistemas de recubrimiento en varios países.",
+      "Trabajamos con nuestros propios patrones de referencia, con certificados de calibración trazables a NIST, y nos especializamos en máquinas de recubrimiento y prensas de tabletas: instalación, modernización, solución de problemas, calibración, calificación y adiestramiento.",
       "Los instrumentos exactos son la base de una manufactura de calidad. Cuando funcionan bien y están bien documentados, las plantas producen con confianza y los pacientes están mejor protegidos.",
     ],
     careerTitle: "Tres décadas de medición",

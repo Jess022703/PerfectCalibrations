@@ -7,7 +7,7 @@ import { simulate } from "./simulator";
 import styles from "./instruments.module.css";
 
 const labels = {
-  es: { select: "Elige una calibración", play: "Ver demo", pause: "Pausar demo", drag: "Desliza para ajustar", value: "Lectura simulada", needle: "Mueve la aguja" },
+  es: { select: "Elija una calibración", play: "Ver demo", pause: "Pausar demo", drag: "Deslice para ajustar", value: "Lectura simulada", needle: "Mueva la aguja" },
   en: { select: "Choose a calibration", play: "Play demo", pause: "Pause demo", drag: "Slide to adjust", value: "Simulated reading", needle: "Drag the needle" },
 };
 

@@ -65,7 +65,7 @@ export const en: Content = {
     home: {
       title: "Perfect Calibrations Inc. | NIST-Traceable Calibration | Vega Alta, Puerto Rico",
       description:
-        "Perfect Calibrations Inc. provides NIST-traceable instrument calibration, FAT/SAT/IQ/OQ/PQ equipment qualification, coating machine and tablet press services, and cGMP compliance support for pharmaceutical manufacturing — based in Vega Alta, Puerto Rico, serving 14 countries.",
+        "Perfect Calibrations Inc. provides NIST-traceable instrument calibration, FAT/SAT/IQ/OQ/PQ equipment qualification, coating machine and tablet press services, and cGMP compliance support for pharmaceutical manufacturing — based in Vega Alta, Puerto Rico, serving 14 countries and territories.",
     },
     services: {
       title: "Calibration & Equipment Qualification Services | Perfect Calibrations Inc.",
@@ -75,7 +75,7 @@ export const en: Content = {
     about: {
       title: "About Us | Perfect Calibrations Inc.",
       description:
-        "Meet Perfect Calibrations Inc., the Vega Alta, Puerto Rico company founded by Noel Jimenez that calibrates and qualifies equipment for pharmaceutical manufacturers.",
+        "Meet Perfect Calibrations Inc., the Vega Alta, Puerto Rico company founded by Noel Jiménez that calibrates and qualifies equipment for pharmaceutical manufacturers.",
     },
     contact: {
       title: "Contact & Quotes | Perfect Calibrations Inc.",
@@ -155,11 +155,12 @@ export const en: Content = {
         id: "instrument-calibration",
         title: "Instrument calibration",
         summary:
-          "We test, adjust and certify process instruments with our own reference equipment, which carries traceability certification to NIST, the National Institute of Standards and Technology.",
+          "We test, adjust and certify process instruments with our own reference standards, which carry calibration certificates traceable to NIST, the National Institute of Standards and Technology.",
         facts: [
           ["Pressure", "Gauges, transmitters, switches and differential pressure transmitters"],
           ["Temperature", "Temperature instruments, RTDs and thermocouples"],
-          ["Electrical", "Frequency (Hz), current (mA) and voltage (Vdc, Vac)"],
+          ["Electrical", "Digital multimeters, current (mA), voltage (Vdc, Vac), resistance and frequency (Hz)"],
+          ["Dimensions", "Micrometers"],
           ["Other", "Humidity, RPM, weight and gas instruments"],
           ["You receive", "A certificate of calibration and full documentation for each instrument, ready for FDA and cGMP audits"],
         ],
@@ -227,11 +228,11 @@ export const en: Content = {
   },
   about: {
     title: "Built in Puerto Rico, trusted on plant floors abroad",
-    lead: "Perfect Calibrations was founded in Vega Alta in 2008, on a career in instrumentation and process control that began in 1992.",
+    lead: "Perfect Calibrations Inc. was founded in Vega Alta in 2008, on a career in instrumentation and process control that began in 1992.",
     storyTitle: "An independent calibration company",
     story: [
-      "Noel Jimenez founded the company in July 2008 after more than fifteen years of hands-on work, first at SISCO (now Siemens) and then for a decade at Thomas Engineering, leading coating system installations in several countries.",
-      "We operate our own calibration equipment with traceability certification to NIST, and we specialize in coating machines and tablet presses: installation, retrofit, troubleshooting, calibration, qualification and training.",
+      "Noel Jiménez founded the company in July 2008 after more than fifteen years of hands-on work, first at SISCO (now Siemens) and then for a decade at Thomas Engineering, leading coating system installations in several countries.",
+      "We operate our own reference standards with calibration certificates traceable to NIST, and we specialize in coating machines and tablet presses: installation, retrofit, troubleshooting, calibration, qualification and training.",
       "Accurate instruments are the foundation of quality manufacturing. When they perform correctly and are properly documented, plants can produce with confidence and patients are better protected.",
     ],
     careerTitle: "Three decades of measurement",
