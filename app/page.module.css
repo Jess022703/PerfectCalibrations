@@ -181,6 +181,15 @@
   transform: rotate(90deg);
 }
 
+.clients li, .directory li {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+
+.clients li { flex: 1; }
+.directory li { background: white; padding: 1rem .8rem; }
+
 .scope, .history {
   background: var(--color-light-gray);
 }

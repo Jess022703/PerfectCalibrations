@@ -98,6 +98,16 @@
   border-bottom: 0;
 }
 
+.clientMarks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: .5rem;
+}
+
+.clientMarks img { width: 5.5rem; height: 2rem; }
+
 .facts > div {
   display: grid;
   grid-template-columns: 30% 1fr;

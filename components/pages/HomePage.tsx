@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ClientLogo from "@/components/ClientLogo";
 import PressureGauge from "@/components/gauge/PressureGauge";
 import { Arrow, QuoteActions, QuoteBand } from "@/components/QuoteActions";
 import { CLIENTS, SITE } from "@/lib/site";
@@ -50,7 +51,7 @@ export default function HomePage({ t }: { t: Content }) {
 
       <div className={`site-width ${styles.clients}`}>
         <p>{h.clients}</p>
-        <ul>{CLIENTS.slice(0, 6).map((name) => <li key={name}>{name}</li>)}</ul>
+        <ul>{CLIENTS.slice(0, 6).map((name) => <li key={name}><ClientLogo name={name} /></li>)}</ul>
         <a href="#project-history" className={styles.link}>{h.viewAll} <span className="sr-only">{h.viewAllContext}</span><Arrow /></a>
       </div>
 
@@ -112,7 +113,7 @@ export default function HomePage({ t }: { t: Content }) {
             <Link href={ROUTES.about[t.lang]} className={styles.link}>{h.aboutTeam} <Arrow /></Link>
           </div>
           <ul className={styles.directory}>
-            {CLIENTS.map((name) => <li key={name}>{name}</li>)}
+            {CLIENTS.map((name) => <li key={name}><ClientLogo name={name} /></li>)}
           </ul>
           <div className={styles.countries}>
             <h3>{h.worked}</h3>

@@ -1,9 +1,19 @@
 import InstrumentExplorer from "@/components/instruments/InstrumentExplorer";
+import ClientLogo from "@/components/ClientLogo";
 import ServiceScene from "@/components/service-scenes/ServiceScene";
 import { Arrow, QuoteBand } from "@/components/QuoteActions";
 import type { Content } from "@/content/en";
 import home from "@/app/page.module.css";
 import styles from "@/app/inner.module.css";
+
+const coatingClients = ["Pfizer", "Merck", "Mylan", "AstraZeneca", "Patheon"];
+const pressClients = ["Pfizer", "Mylan"];
+const serviceClients: Record<string, string[]> = {
+  "coating-machines": coatingClients,
+  "maquinas-de-recubrimiento": coatingClients,
+  "tablet-presses": pressClients,
+  "prensas-de-tabletas": pressClients,
+};
 
 export default function ServicesPage({ t }: { t: Content }) {
   const s = t.services;
@@ -39,6 +49,11 @@ export default function ServicesPage({ t }: { t: Content }) {
                   <div key={label}><dt>{label}</dt><dd>{detail}</dd></div>
                 ))}
               </dl>
+              {serviceClients[id] && (
+                <div className={styles.clientMarks} aria-hidden="true">
+                  {serviceClients[id].map(name => <ClientLogo key={name} name={name} decorative />)}
+                </div>
+              )}
             </div>
           </section>
         ))}
