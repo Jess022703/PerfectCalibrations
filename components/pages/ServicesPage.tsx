@@ -1,4 +1,5 @@
 import InstrumentExplorer from "@/components/instruments/InstrumentExplorer";
+import ServiceScene from "@/components/service-scenes/ServiceScene";
 import { Arrow, QuoteBand } from "@/components/QuoteActions";
 import type { Content } from "@/content/en";
 import home from "@/app/page.module.css";
@@ -27,7 +28,10 @@ export default function ServicesPage({ t }: { t: Content }) {
       <div className="site-width">
         {s.list.map(({ id, title, summary, facts }) => (
           <section key={id} id={id} aria-labelledby={`${id}-title`} className={styles.service}>
-            <h2 id={`${id}-title`}>{title}</h2>
+            <div>
+              <h2 id={`${id}-title`}>{title}</h2>
+              <ServiceScene id={id} lang={t.lang} />
+            </div>
             <div>
               <p className={styles.summary}>{summary}</p>
               <dl className={styles.facts}>
